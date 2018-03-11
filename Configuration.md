@@ -18,7 +18,7 @@
 | SLACK_API_TOKEN | | No (※2) | Slack App Consoleから取得 |
 | SLACK_VERIFICATION_TOKEN | | No (※2) | Slack App Consoleから取得 |
 | SLACK_CHANNEL | | No (※2) | Slackデプロイの通知先チャネル |
-| GENOVA_URL | | No (※2) | Slackデプロイで通知するCIのベースURL |
+| GENOVA_URL | | No (※2) | Slackデプロイで通知するGenova管理画面のURL |
 | MONGO_HOST | mongo | Yes | |
 | MONGO_PORT | 27017 | Yes | |
 | MONGO_DB | bot-server_development | Yes | |
