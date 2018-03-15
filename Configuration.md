@@ -2,6 +2,7 @@
 
 | 環境変数名 | デフォルト値 | 必須 | 説明 |
 | --- |----| --- | ---|
+| SECRET_KEY_BASE | | Yes | |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
 | AWS_ACCESS_KEY | | Yes | |
