@@ -25,7 +25,7 @@
 | MONGO_DB | bot-server_development | Yes | |
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
-* ※1: IAMポリシー `AmazonEC2ContainerRegistryFullAccess` が必要
+* ※1: IAMポリシー `AmazonEC2ContainerRegistryFullAccess`、`AmazonECS_FullAccess` が必要
 * ※2: Slackデプロイを利用する場合は必須
 * ※3: Slackデプロイを利用する場合は必須
 
