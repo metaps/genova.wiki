@@ -5,28 +5,29 @@
 | SECRET_KEY_BASE | | Yes | |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
-| AWS_ACCESS_KEY | | Yes | |
+| AWS_ACCESS_KEY | | Yes |(※1)|
 | AWS_SECRET_KEY | | Yes | |
 | GITHUB_OAUTH_TOKEN | | Yes | [GitHubアクセストークン](https://github.com/settings/tokens)。repo権限が必要 |
-| GITHUB_SECRET_KEY | | No (※1) | Webhookで利用するシークレットキー |
+| GITHUB_SECRET_KEY | | No (※2) | Webhookで利用するシークレットキー |
 | RAILS_ENV| development | Yes | |
 | RAILS_SERVE_STATIC_FILES | true | Yes | |
 | REDIS_HOST | redis | Yes | |
 | REDIS_PORT | 6379 | Yes | |
 | REDIS_DB | 0 | Yes | |
-| SLACK_CLIENT_ID | | No (※2) | Slack App Consoleから取得 |
-| SLACK_CLIENT_SECRET | | No (※2) | Slack App Consoleから取得 |
-| SLACK_API_TOKEN | | No (※2) | Slack App Consoleから取得 |
-| SLACK_VERIFICATION_TOKEN | | No (※2) | Slack App Consoleから取得 |
-| SLACK_CHANNEL | | No (※2) | Slackデプロイの通知先チャネル |
-| GENOVA_URL | | No (※2) | Slackデプロイで通知するGenova管理画面のURL |
+| SLACK_CLIENT_ID | | No (※3) | Slack App Consoleから取得 |
+| SLACK_CLIENT_SECRET | | No (※3) | Slack App Consoleから取得 |
+| SLACK_API_TOKEN | | No (※3) | Slack App Consoleから取得 |
+| SLACK_VERIFICATION_TOKEN | | No (※3) | Slack App Consoleから取得 |
+| SLACK_CHANNEL | | No (※3) | Slackデプロイの通知先チャネル |
+| GENOVA_URL | | No (※3) | Slackデプロイで通知するGenova管理画面のURL |
 | MONGO_HOST | mongo | Yes | |
 | MONGO_PORT | 27017 | Yes | |
 | MONGO_DB | bot-server_development | Yes | |
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
-* ※1: GitHubデプロイを利用する場合は必須
+* ※1: IAMポリシー `AmazonEC2ContainerRegistryFullAccess` が必要
 * ※2: Slackデプロイを利用する場合は必須
+* ※3: Slackデプロイを利用する場合は必須
 
 ## config/deploy.yml
 
