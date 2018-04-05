@@ -29,7 +29,7 @@
 * ※1:　ユーザ (あるいはインスタンス) は以下のIAMポリシーを保有する必要がある
   * `azonEC2ContainerRegistryFullAccess`
   * `AmazonECS_FullAccess`
-* ※2: Slackデプロイを利用する場合は必須
+* ※2: GitHubデプロイを利用する場合は必須
 * ※3: Slackデプロイを利用する場合は必須
 
 ## config/deploy.yml
