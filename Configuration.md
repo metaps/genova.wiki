@@ -26,7 +26,7 @@
 | MONGO_DB | bot-server_development | Yes | |
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
-* ※1:　ユーザは以下のIAMポリシーを保有する必要がある
+* ※1:　ユーザ (あるいはインスタンス) は以下のIAMポリシーを保有する必要がある
   * `azonEC2ContainerRegistryFullAccess`
   * `AmazonECS_FullAccess`
 * ※2: Slackデプロイを利用する場合は必須
