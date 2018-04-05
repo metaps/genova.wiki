@@ -6,8 +6,8 @@
 | SECRET_KEY_BASE | | Yes | |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
-| AWS_ACCESS_KEY | | Yes |(※1)|
-| AWS_SECRET_KEY | | Yes | |
+| AWS_ACCESS_KEY | | No| (※1) |
+| AWS_SECRET_KEY | | No | (※1) |
 | GITHUB_OAUTH_TOKEN | | Yes | [GitHubアクセストークン](https://github.com/settings/tokens)。repo権限が必要 |
 | GITHUB_SECRET_KEY | | No (※2) | Webhookで利用するシークレットキー |
 | RAILS_ENV| development | Yes | |
@@ -26,7 +26,9 @@
 | MONGO_DB | bot-server_development | Yes | |
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
-* ※1: IAMポリシー `AmazonEC2ContainerRegistryFullAccess`、`AmazonECS_FullAccess` が必要
+* ※1:　ユーザは以下のIAMポリシーを保有する必要がある
+  * `azonEC2ContainerRegistryFullAccess`
+  * `AmazonECS_FullAccess`
 * ※2: Slackデプロイを利用する場合は必須
 * ※3: Slackデプロイを利用する場合は必須
 
