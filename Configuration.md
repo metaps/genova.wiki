@@ -2,6 +2,7 @@
 
 | 環境変数名 | デフォルト値 | 必須 | 説明 |
 | --- |----| --- | ---|
+| GITHUB_PEM | ~/ssh/id_rsa | Yes | GitHubの秘密鍵　|
 | SECRET_KEY_BASE | | Yes | |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
