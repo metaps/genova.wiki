@@ -1,8 +1,8 @@
 ## .env
 
-| 環境変数名 | デフォルト値 | 必須 | 説明 |
+| Environment name | Default | Required | Description |
 | --- |----| --- | ---|
-| GITHUB_PEM | ~/ssh/id_rsa | Yes | GitHubの秘密鍵　|
+| GITHUB_PEM | ~/ssh/id_rsa | Yes | GitHus secret key. Key must be registered in `Deploy Keys` of GitHub.　|
 | SECRET_KEY_BASE | | Yes | |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
