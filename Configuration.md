@@ -3,24 +3,24 @@
 | Environment name | Default | Required | Description |
 | --- |----| --- | ---|
 | GITHUB_PEM | ~/ssh/id_rsa | Yes | GitHus secret key. Key must be registered in `Deploy Keys` of GitHub.　|
-| SECRET_KEY_BASE | | Yes | |
+| SECRET_KEY_BASE | | Yes | Rails secret key. |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
-| AWS_ACCESS_KEY | | No| (※1) |
-| AWS_SECRET_KEY | | No | (※1) |
-| GITHUB_OAUTH_TOKEN | | Yes | [GitHubアクセストークン](https://github.com/settings/tokens)。repo権限が必要 |
-| GITHUB_SECRET_KEY | | No (※2) | Webhookで利用するシークレットキー |
+| AWS_ACCESS_KEY | | No| (*1) |
+| AWS_SECRET_KEY | | No | (*1) |
+| GITHUB_OAUTH_TOKEN | | No | [GitHub access token](https://github.com/settings/tokens). Require `repo` authority. |
+| GITHUB_SECRET_KEY | | No (*2) | Webhookで利用するシークレットキー |
 | RAILS_ENV| development | Yes | |
 | RAILS_SERVE_STATIC_FILES | true | Yes | |
 | REDIS_HOST | redis | Yes | |
 | REDIS_PORT | 6379 | Yes | |
 | REDIS_DB | 0 | Yes | |
-| SLACK_CLIENT_ID | | No (※3) | Slack App Consoleから取得 |
-| SLACK_CLIENT_SECRET | | No (※3) | Slack App Consoleから取得 |
-| SLACK_API_TOKEN | | No (※3) | Slack App Consoleから取得 |
-| SLACK_VERIFICATION_TOKEN | | No (※3) | Slack App Consoleから取得 |
-| SLACK_CHANNEL | | No (※3) | Slackデプロイの通知先チャネル |
-| GENOVA_URL | | No (※3) | Slackデプロイで通知するGenova管理画面のURL |
+| SLACK_CLIENT_ID | | No (*3) | Slack App Consoleから取得 |
+| SLACK_CLIENT_SECRET | | No (*3) | Slack App Consoleから取得 |
+| SLACK_API_TOKEN | | No (*3) | Slack App Consoleから取得 |
+| SLACK_VERIFICATION_TOKEN | | No (*3) | Slack App Consoleから取得 |
+| SLACK_CHANNEL | | No (*3) | Slackデプロイの通知先チャネル |
+| GENOVA_URL | | No (*3) | Slackデプロイで通知するGenova管理画面のURL |
 | MONGO_HOST | mongo | Yes | |
 | MONGO_PORT | 27017 | Yes | |
 | MONGO_DB | bot-server_development | Yes | |
