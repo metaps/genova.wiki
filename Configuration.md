@@ -29,6 +29,8 @@
 * ※1:　Attach following policy to user or instance.
   * `AmazonEC2ContainerRegistryFullAccess`
   * `AmazonECS_FullAccess`
+  * `iam:GetRole`
+  * `iam:PassRole`
 * ※2: Required if using GitHub deployment. 
 * ※3: Required if using Slack deployment. Value can be checked with slack app console.
 
