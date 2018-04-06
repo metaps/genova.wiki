@@ -60,6 +60,7 @@ clusters:
             MYSQL_HOST: ***.***.***.***
             MYSQL_DATABASE: ***
             MYSQL_USER: ***
+            # Private value can be encrypted with KMS
             MYSQL_PASSWORD: '${***}'
 
   # Scheduled task definition (Optional)
