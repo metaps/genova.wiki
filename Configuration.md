@@ -86,70 +86,31 @@ clusters:
 
 ## config/deploy/{environment}.yml
 
-指定可能なパラメータは [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html) を参照。
+For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
 
 ### Sample
 ```yaml
-family: my-development
+family: sandbox-productiton
 task_role_arn: ''
-network_mode: bridge
+network_ode: bridge
 container_definitions:
-- name: rails
-  image: xxx.dkr.ecr.ap-northeast-1.amazonaws.com/xxx:{{tag}}
-  memory: 512
-  essential: true
-  environment:
-  - name: AWS_ACCESS_KEY_ID
-    value: ${xxx}
-  - name: AWS_SECRET_ACCESS_KEY
-    value: ${xxx}
-  - name: RAILS_ENV
-    value: development
-  - name: MYSQL_DB_NAME
-    value: my_development
-  - name: MYSQL_DB_USER
-    value: root
-  - name: MYSQL_ROOT_PASSWORD
-    value: ${xxx}
-  - name: MYSQL_HOST
-    value: xxx
-  - name: REDIS_HOST
-    value: xxx
-  - name: REDIS_DB
-    value: 0
-  - name: SECRET_KEY_BASE
-    value: ${xxx}
-  - name: RAILS_LOG_TO_STDOUT
-    value: enabled
-  - name: API_CLOUD_CONNECT
-    value: true
-  - name: API_CACHE_STORE
-    value: true
-  readonly_root_filesystem: false
-  log_configuration:
-    log_driver: fluentd
-    options:
-      fluentd-address: log.xxx.xxx:24224
-      fluentd-async-connect: "true"
-      tag: docker.xxx
-- name: nginx
-  image: xxx.dkr.ecr.ap-northeast-1.amazonaws.com/xxx:{{tag}}
-  memory: 256
+- name: app
+  image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/sandbox-app-production:{{tag}}
+  memory: 1024
   port_mappings:
-  - container_port: 80
+  - container_port: 3000
     host_port: 0
     protocol: tcp
   essential: true
   environment:
-    - name: NGINX_ENV
-      value: development
+  # Private value can be encrypted with KMS
+  - name: SECRET_KEY
+    value: ${***}
   readonly_root_filesystem: false
   log_configuration:
     log_driver: fluentd
     options:
-      fluentd-address: log.xxx.xxx:24224
+      fluentd-address: ***:24224
       fluentd-async-connect: "true"
-      tag: docker.xxx
-  volumes_from:
-    - source_container: rails
+      tag: docker.sandbox-app-production
 ```
