@@ -37,13 +37,16 @@
 ### Sample
 
 ```
+# Automatic deployment with GitHub push notification (Optional)
 auto_deploy:
 - branch: master
   cluster: sandbox
   service: production
 
+# Service deployment (Required)
 clusters:
 - name: sandbox
+  # Service definition (Required)
   services:
     production:
       containers:
@@ -58,6 +61,8 @@ clusters:
             MYSQL_DATABASE: ***
             MYSQL_USER: ***
             MYSQL_PASSWORD: '${***}'
+
+  # Scheduled task definition (Optional)
   scheduled_tasks:
   - rule: sitemap_refresh
     expression: 'cron(* * * * ? *)'
@@ -65,7 +70,11 @@ clusters:
     - name: production
       depend_service: production
       path: ./deploy/production.yml
+
+      # (Optional)
       task_count: 1
+
+      # (Optional)
       overrides:
       - name: app
         command:
