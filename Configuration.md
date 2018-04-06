@@ -35,84 +35,45 @@
 ## config/deploy.yml
 
 ### Sample
-```yaml
-# クラスタ名 [※1]
-cluster: www
 
-# GitHub Pushイベント連携 [Optional]
-auto_deploy:
-  branches:
-    # developブランチがpushされた時にdevelopment(サービス)環境のデプロイを開始
-    develop: development
-
-# タスクのスケジューリング [Optional]
-scheduled_tasks:
-- rule: curl
-  expression: 'cron(* * * * ? *)'
-  targets:
-    # サービス名
-  - service: development
-    path: ./deploy/development.yml
-    # [Optional]
-    role: ecsEventsRole
-    # [Optional]
-    task_role: xxx
-    # [Optional]
-    task_count: 1
-    # [Optional]
-    overrides:
-    - name: rails
-      # [Optional]
-      environment:
-      - KEY: VALUE
-      # [Optional]
-      command:
-      - "curl"
-      - "http://xxx/"
-
-# サービスとDockerfileのマッピング [Required]
-ecs_containers:
-  default: &default
-    nginx:
-       build: ../etc/docker/nginx
-  development:
-    <<: *default
-    php:
-      # buildパラメータはCompose file version2に相当
-      build:
-        context: ..
-        args:
-          PHP_ENV: development
-  staging:
-    <<: *default
-    php:
-      build:
-        context: ..
-        args:
-          PHP_ENV: staging
-  production:
-    <<: *default
-    php:
-      build:
-        context: ..
-        dockerfile: Dockerfile
-        args:
-          PHP_ENV: production
-          # KMSで暗号化した値を設定可能
-          CF_PATH: ${xxx}
-
-# サービスとデプロイ環境のマッピング [Optional、※2]
-service_mappings:
-  # development環境をwww-developmentサービスにマッピング
-  development: www-development
-  staging: www-staging
-  production:
-    # [※1]
-    cluster: www
-    service: www-production
 ```
-* ※1: `cluster` 、 `service_mappings.{environment}.cluster` のいずれかは必須。
-* ※2: 未指定時は `サービス名=環境名` として扱われる。
+auto_deploy:
+- branch: master
+  cluster: sandbox
+  service: production
+
+clusters:
+- name: sandbox
+  services:
+    production:
+      containers:
+      - name: web
+        build:
+          context: ../etc/docker/web
+      - name: app
+        build:
+          context: ..
+          args:
+            MYSQL_HOST: ***.***.***.***
+            MYSQL_DATABASE: ***
+            MYSQL_USER: ***
+            MYSQL_PASSWORD: '${***}'
+  scheduled_tasks:
+  - rule: sitemap_refresh
+    expression: 'cron(* * * * ? *)'
+    targets:
+    - name: production
+      depend_service: production
+      path: ./deploy/production.yml
+      task_count: 1
+      overrides:
+      - name: app
+        command:
+        - "rake"
+        - "sitemap:refresh"
+        environment:
+        - FOO: 'bar'
+```
 
 ## config/deploy/{environment}.yml
 
