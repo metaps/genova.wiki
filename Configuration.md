@@ -27,11 +27,6 @@
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
 * ※1:　Attach following policy to user or instance.
-  * `ecs:*`
-  * `ecr:*`
-  * `elasticloadbalancing:DescribeTargetGroups`
-  * `iam:GetRole`
-  * `iam:PassRole`
 ```
 {
     "Version": "2012-10-17",
@@ -41,6 +36,7 @@
             "Effect": "Allow",
             "Action": [
                 "iam:GetRole",
+                "elasticloadbalancing:DescribeLoadBalancers",
                 "iam:PassRole",
                 "ecs:*",
                 "elasticloadbalancing:DescribeTargetGroups",
