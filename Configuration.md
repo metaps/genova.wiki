@@ -29,8 +29,28 @@
 * ※1:　Attach following policy to user or instance.
   * `ecs:*`
   * `ecr:*`
+  * `elasticloadbalancing:DescribeTargetGroups`
   * `iam:GetRole`
   * `iam:PassRole`
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetRole",
+                "iam:PassRole",
+                "ecs:*",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "ecr:*"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
 * ※2: Required if using GitHub deployment. 
 * ※3: Required if using Slack deployment. Value can be checked with slack app console.
 
