@@ -34,7 +34,7 @@
 
 ## config/deploy.yml
 
-### Sample
+### Sample definition
 
 ```
 # Automatic deployment with GitHub push notification (Optional)
@@ -88,7 +88,7 @@ clusters:
 
 For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
 
-### Sample
+### Sample definition
 ```yaml
 family: sandbox-productiton
 task_role_arn: ''
