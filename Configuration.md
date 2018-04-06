@@ -27,7 +27,7 @@
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
 * ※1:　Attach following policy to user or instance.
-  * `azonEC2ContainerRegistryFullAccess`
+  * `AmazonEC2ContainerRegistryFullAccess`
   * `AmazonECS_FullAccess`
 * ※2: Required if using GitHub deployment. 
 * ※3: Required if using Slack deployment. Value can be checked with slack app console.
