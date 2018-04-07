@@ -103,7 +103,7 @@ clusters:
         - FOO: 'bar'
 ```
 
-## config/deploy/{environment}.yml
+## config/deploy/{service}.yml
 
 For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
 
