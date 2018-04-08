@@ -79,7 +79,7 @@ clusters:
             MYSQL_DATABASE: ***
             MYSQL_USER: ***
             # Private value can be encrypted with KMS
-            MYSQL_PASSWORD: '${***}'
+            MYSQL_PASSWORD: ${***}
 
   # Scheduled task definition (Optional)
   scheduled_tasks:
@@ -100,7 +100,7 @@ clusters:
         - "rake"
         - "sitemap:refresh"
         environment:
-        - FOO: 'bar'
+        - FOO: bar
 ```
 
 ## config/deploy/{service}.yml
