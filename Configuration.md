@@ -35,13 +35,14 @@
             "Sid": "VisualEditor0",
             "Effect": "Allow",
             "Action": [
-                "iam:GetRole",
                 "elasticloadbalancing:DescribeLoadBalancers",
+                "iam:GetRole",
                 "iam:PassRole",
+                "kms:*",
                 "ecs:*",
                 "elasticloadbalancing:DescribeTargetGroups",
                 "ecr:*",
-                "kms:*"
+                "events:*"
             ],
             "Resource": "*"
         }
