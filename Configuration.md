@@ -40,7 +40,8 @@
                 "iam:PassRole",
                 "ecs:*",
                 "elasticloadbalancing:DescribeTargetGroups",
-                "ecr:*"
+                "ecr:*",
+                "kms:*"
             ],
             "Resource": "*"
         }
