@@ -83,6 +83,14 @@ clusters:
             # Private value can be encrypted with KMS
             MYSQL_PASSWORD: ${***}
 
+      # (Optional)
+      formation:
+        load_balancers:
+        - target_group_arn: arn:aws:elasticloadbalancing:ap-northeast-1:***:targetgroup/***/***
+          container_name: app
+          container_port: 3000
+        desired_count: 1
+        role: ecsServiceRole
   # Scheduled task definition (Optional)
   scheduled_tasks:
   - rule: sitemap_refresh
