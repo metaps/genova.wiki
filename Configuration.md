@@ -84,6 +84,7 @@ clusters:
             MYSQL_PASSWORD: ${***}
 
       # (Optional)
+      # https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method
       formation:
         load_balancers:
         - target_group_arn: arn:aws:elasticloadbalancing:ap-northeast-1:***:targetgroup/***/***
