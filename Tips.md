@@ -1,17 +1,17 @@
-## 環境変数の暗号化
+## Encrypt of environment variable
 
-事前にKMSでマスターキーを登録しておく必要がある。
+First you need to create master key with [KMS](https://aws.amazon.com/kms/).
 
 ```bash
 $ docker exec -it genova-rails /bin/bash
-$ bundle exec ecs_deployer encrypt --master-key={master-key} --value='test'
+$ bundle exec ecs_deployer encrypt --master-key={master-key} --value='{value}'
 Encrypted value: ${...}
 ```
 
-## 環境変数の復号化
+## Decrypt of environment variable
 
 ```bash
 $ docker exec -it genova-rails /bin/bash
-$ bundle exec ecs_deployer decrypt --value='${...}'
+$ bundle exec ecs_deployer decrypt --value='${value}'
 Decrypted value: ...
 ```
