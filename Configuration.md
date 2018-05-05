@@ -81,6 +81,7 @@ clusters:
             MYSQL_DATABASE: ***
             MYSQL_USER: ***
             # Private value can be encrypted with KMS
+            # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
             MYSQL_PASSWORD: ${***}
 
       # (Optional)
