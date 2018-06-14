@@ -123,7 +123,7 @@ For available parameters see [Task Definition Parameters](http://docs.aws.amazon
 ```yaml
 family: sandbox-productiton
 task_role_arn: ''
-network_ode: bridge
+network_mode: bridge
 container_definitions:
 - name: app
   image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/sandbox-app-production:{{tag}}
