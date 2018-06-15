@@ -85,6 +85,10 @@ clusters:
             MYSQL_PASSWORD: ${***}
 
       # (Optional)
+      # Default path: ./deploy/production.yml
+      path: ./deploy/canary.yml
+
+      # (Optional)
       # https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method
       formation:
         load_balancers:
