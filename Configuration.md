@@ -6,8 +6,8 @@
 | SECRET_KEY_BASE | | Yes | Rails secret key. |
 | AWS_ACCOUNT_ID | | Yes | |
 | AWS_REGION | ap-northeast-1 | Yes | |
-| AWS_ACCESS_KEY | | No| (*1) |
-| AWS_SECRET_KEY | | No | (*1) |
+| AWS_ACCESS_KEY | | No| Not recommended (*1) |
+| AWS_SECRET_KEY | | No | Not recommended (*1) |
 | GITHUB_OAUTH_TOKEN | | No | (*2) [GitHub access token](https://github.com/settings/tokens). Require `repo` authority. |
 | GITHUB_SECRET_KEY | | No (*2) | Webhook secret key. |
 | RAILS_ENV| development | Yes | |
@@ -26,7 +26,7 @@
 | MONGO_DB | bot-server_development | Yes | |
 | MONGO_DB_TEST | bot-server_test | Yes | |
 
-* ※1:　Attach following policy to user or instance.
+* ※1: Attach following policy to user or instance.
 ```
 {
     "Version": "2012-10-17",
