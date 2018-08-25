@@ -8,7 +8,7 @@
 | AWS_REGION | ap-northeast-1 | Yes | |
 | AWS_ACCESS_KEY | | No| Not recommended (*1) |
 | AWS_SECRET_KEY | | No | Not recommended (*1) |
-| GITHUB_OAUTH_TOKEN | | No | (*2) [GitHub access token](https://github.com/settings/tokens). Require `repo` authority. |
+| GITHUB_OAUTH_TOKEN | | No | (*2) [GitHub access token](https://github.com/settings/tokens). Require `repo` authority. This parameter is used for push deployment and tagging. |
 | GITHUB_SECRET_KEY | | No (*2) | Webhook secret key. |
 | RAILS_ENV| development | Yes | |
 | RAILS_SERVE_STATIC_FILES | true | Yes | |
