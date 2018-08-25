@@ -9,7 +9,7 @@
 | AWS_ACCESS_KEY | | No| Not recommended (*1) |
 | AWS_SECRET_KEY | | No | Not recommended (*1) |
 | GITHUB_OAUTH_TOKEN | | No | (*2) [GitHub access token](https://github.com/settings/tokens). Require `repo` authority. This parameter is used for push deployment and tagging. |
-| GITHUB_SECRET_KEY | | No (*2) | Webhook secret key. |
+| GITHUB_SECRET_KEY | | No (*2) | Push Used in request source authentication signature at deployment. |
 | RAILS_ENV| development | Yes | |
 | RAILS_SERVE_STATIC_FILES | true | Yes | |
 | REDIS_HOST | redis | Yes | |
