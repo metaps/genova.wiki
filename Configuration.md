@@ -84,8 +84,7 @@ clusters:
             # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
             MYSQL_PASSWORD: ${***}
 
-      # (Optional)
-      # Default path: ./deploy/production.yml
+      # (Required)
       path: ./deploy/canary.yml
 
       # (Optional)
