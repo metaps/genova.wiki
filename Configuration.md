@@ -68,21 +68,23 @@ clusters:
 - name: sandbox
   # Service definition (Required)
   services:
+    # Service name
     production:
+      # Container composition
       containers:
-      - name: web
-        build:
+        - name: web
+          build:
           context: ../etc/docker/web
-      - name: app
-        build:
-          context: ..
-          args:
-            MYSQL_HOST: ***.***.***.***
-            MYSQL_DATABASE: ***
-            MYSQL_USER: ***
-            # Private value can be encrypted with KMS
-            # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
-            MYSQL_PASSWORD: ${***}
+        - name: app
+          build:
+            context: ..
+            args:
+              MYSQL_HOST: ***.***.***.***
+              MYSQL_DATABASE: ***
+              MYSQL_USER: ***
+              # Private value can be encrypted with KMS
+              # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
+              MYSQL_PASSWORD: ${***}
 
       # Task definition path (Required)
       path: ./deploy/canary.yml
@@ -91,33 +93,33 @@ clusters:
       # https://docs.aws.amazon.com/sdkforruby/api/Aws/ECS/Client.html#create_service-instance_method
       formation:
         load_balancers:
-        - target_group_arn: arn:aws:elasticloadbalancing:ap-northeast-1:***:targetgroup/***/***
-          container_name: app
-          container_port: 3000
+          - target_group_arn: arn:aws:elasticloadbalancing:ap-northeast-1:***:targetgroup/***/***
+            container_name: app
+            container_port: 3000
         desired_count: 1
         role: ecsServiceRole
   # Scheduled task definition (Optional)
   scheduled_tasks:
-  - rule: sitemap_refresh
-    expression: 'cron(* * * * ? *)'
-    targets:
-    - name: production
-      depend_service: production
+    - rule: sitemap_refresh
+      expression: 'cron(* * * * ? *)'
+      targets:
+      - name: production
+        depend_service: production
 
-      # Task definition path (Required)
-      path: ./deploy/production.yml
+        # Task definition path (Required)
+        path: ./deploy/production.yml
 
-      # (Optional)
-      task_count: 1
+        # (Optional)
+        task_count: 1
 
-      # (Optional)
-      overrides:
-      - name: app
-        command:
-        - 'rake'
-        - 'sitemap:refresh'
-        environment:
-        - FOO: bar
+        # (Optional)
+        overrides:
+        - name: app
+          command:
+            - 'rake'
+            - 'sitemap:refresh'
+          environment:
+            - FOO: bar
 ```
 
 ## Task definition file
