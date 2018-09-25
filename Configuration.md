@@ -73,7 +73,9 @@ clusters:
       containers:
         - name: web
           build:
-          context: ../etc/docker/web
+            context: ../etc/docker/web
+            # Build source path (Optional)
+            base_path: ../
         - name: app
           build:
             context: ..
@@ -103,6 +105,7 @@ clusters:
       expression: 'cron(* * * * ? *)'
       targets:
       - name: production
+        # (Optional)
         depend_service: production
 
         # Task definition path (Required)
