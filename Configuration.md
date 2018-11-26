@@ -108,6 +108,10 @@ clusters:
         # (Optional)
         depend_service: production
 
+        # Container definitions (Required)
+        containers:
+          ...
+
         # Task definition path (Required)
         path: ./deploy/production.yml
 
