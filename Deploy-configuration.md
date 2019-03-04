@@ -12,10 +12,13 @@ auto_deploy:
 # Service deployment (Required)
 clusters:
 - name: sandbox
+
   # Service definition (Required)
   services:
+
     # Service name
     production:
+
       # Container composition
       containers:
         - name: web
