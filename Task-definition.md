@@ -4,7 +4,7 @@ For available parameters see [Task Definition Parameters](http://docs.aws.amazon
 
 ```yaml
 family: sandbox-productiton
-task_role_arn: ''
+task_role_arn: ""
 network_mode: bridge
 container_definitions:
 - name: app
