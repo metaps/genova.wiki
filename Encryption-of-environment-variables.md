@@ -1,4 +1,6 @@
-## Encrypt of environment variable
+Environment variables can be encrypted and defined in tasks.
+
+## Encrypt
 
 First you need to create master key with [KMS](https://aws.amazon.com/kms/).
 
@@ -7,7 +9,7 @@ $ docker-compose run --rm rails ecs_deployer encrypt --master-key=[MASTER-KEY] -
 Encrypted value: ${...}
 ```
 
-## Decrypt of environment variable
+## Decrypt
 
 ```bash
 $ docker-compose run --rm rails ecs_deployer decrypt --value='${[VALUE]}'
