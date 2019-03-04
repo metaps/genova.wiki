@@ -55,7 +55,7 @@ clusters:
   # Scheduled task definition (Optional)
   scheduled_tasks:
     - rule: sitemap_refresh
-      expression: 'cron(* * * * ? *)'
+      expression: "cron(* * * * ? *)"
       targets:
       - name: production
 
@@ -76,8 +76,8 @@ clusters:
         overrides:
         - name: app
           command:
-            - 'rake'
-            - 'sitemap:refresh'
+            - "rake"
+            - "sitemap:refresh"
           environment:
             - FOO: bar
 ```
