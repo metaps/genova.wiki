@@ -24,6 +24,7 @@ clusters:
         - name: web
           build:
             context: ../etc/docker/web
+
             # Build source path (Optional)
             base_path: ../
         - name: app
@@ -33,6 +34,7 @@ clusters:
               MYSQL_HOST: ***.***.***.***
               MYSQL_DATABASE: ***
               MYSQL_USER: ***
+
               # Private value can be encrypted with KMS
               # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
               MYSQL_PASSWORD: ${***}
@@ -49,12 +51,14 @@ clusters:
             container_port: 3000
         desired_count: 1
         role: ecsServiceRole
+
   # Scheduled task definition (Optional)
   scheduled_tasks:
     - rule: sitemap_refresh
       expression: 'cron(* * * * ? *)'
       targets:
       - name: production
+
         # (Optional)
         depend_service: production
 
