@@ -2,7 +2,7 @@ Please deployment setting in `config/deploy.yml` file.
 
 ## Sample
 
-```
+```yaml
 # Automatic deployment with GitHub push notification (Optional)
 auto_deploy:
 - branch: master
