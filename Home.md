@@ -1,6 +1,6 @@
 ## Directory structure
 
-General directory structure is follows.
+Directory structure is as follows.
 
 ```
 * config
