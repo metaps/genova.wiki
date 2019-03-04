@@ -159,6 +159,12 @@ container_definitions:
       tag: docker.sandbox-app-production
 ```
 
+### Register new task
+
+```
+docker-compose run --rm rails thor genova:register-task -r {REPOSITORY} --path config/deploy/production.yml
+```
+
 ### Encrypt of environment variable
 
 First you need to create master key with [KMS](https://aws.amazon.com/kms/).
