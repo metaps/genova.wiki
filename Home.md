@@ -3,7 +3,7 @@
 Directory structure is as follows.
 
 ```
-# Application directory
+# Application source
 - ./
   - config
     # Deploy configuration
