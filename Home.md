@@ -3,13 +3,13 @@
 Directory structure is as follows.
 
 ```
-* config
+- config
   # Deploy configuration
-  * deploy.yml
+  - deploy.yml
 
-  * deploy
+  - deploy
     # Task definition
-    * development.yml
-    * staging.yml
-    * production.yml
+    - development.yml
+    - staging.yml
+    - production.yml
 ```
