@@ -1,4 +1,4 @@
-Please deployment setting in `config/deploy.yml`.
+Please deployment setting in `config/deploy.yml` file.
 
 ## Sample
 
