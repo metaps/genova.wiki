@@ -33,5 +33,5 @@ container_definitions:
 When registering ECS task, use `genova:register-task` command.
 
 ```
-docker-compose run --rm rails thor genova:register-task -r {REPOSITORY} --path config/deploy/production.yml
+docker-compose run --rm rails thor genova:register-task -r {REPOSITORY} --path config/deploy/***.yml
 ```
