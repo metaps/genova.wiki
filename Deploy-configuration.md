@@ -15,7 +15,7 @@ clusters:
   # Cluster name
   - name: sandbox
 
-    # Target services
+    # Target services (Optional)
     services:
 
       # Service name
