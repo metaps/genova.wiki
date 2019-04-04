@@ -9,13 +9,13 @@ auto_deploy:
   cluster: sandbox
   service: production
 
-# Service deployment (Required)
+# Service deployment
 clusters:
 
-  # Cluster name (Required)
+  # Cluster name
   - name: sandbox
 
-    # Service definition (Required)
+    # Service definition
     services:
 
       # Service name
@@ -32,6 +32,8 @@ clusters:
           - name: app
             build:
               context: ..
+
+              # Build arguments (Optional)
               args:
                 MYSQL_HOST: ***.***.***.***
                 MYSQL_DATABASE: ***
@@ -41,7 +43,7 @@ clusters:
                 # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
                 MYSQL_PASSWORD: ${***}
 
-        # Task definition path (Required)
+        # Task definition path
         path: ./deploy/canary.yml
 
     # Scheduled task definition (Optional)
@@ -54,11 +56,11 @@ clusters:
           # (Optional)
           depend_service: production
 
-          # Container definitions (Required)
+          # Container definitions
           containers:
             ...
 
-          # Task definition path (Required)
+          # Task definition path
           path: ./deploy/production.yml
 
           # (Optional)
