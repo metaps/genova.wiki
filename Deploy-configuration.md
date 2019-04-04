@@ -9,13 +9,13 @@ auto_deploy:
   cluster: sandbox
   service: production
 
-# Service deployment
+# Target clusters
 clusters:
 
   # Cluster name
   - name: sandbox
 
-    # Service definition
+    # Target services
     services:
 
       # Service name
