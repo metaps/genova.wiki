@@ -12,7 +12,7 @@ auto_deploy:
 # Service deployment (Required)
 clusters:
 
-# Cluster name
+# Cluster name (Required)
 - name: sandbox
 
   # Service definition (Required)
