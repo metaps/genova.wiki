@@ -23,6 +23,9 @@ clusters:
 
         # Container composition
         containers:
+
+          # Container name must match name of task definition.
+          # https://github.com/metaps/genova/wiki/Task-definition
           - name: web
             build:
               # Image build relative path 
