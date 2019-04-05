@@ -25,10 +25,10 @@ clusters:
         containers:
           - name: web
             build:
-              context: ../etc/docker/web
-
-              # Build source path (Optional)
-              base_path: ../
+              # Image build relative path 
+              context: ..
+              # Relative path of Dockerfile from context (Optional)
+              dockerfile: Dockerfile
           - name: app
             build:
               context: ..
