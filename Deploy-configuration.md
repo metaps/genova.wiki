@@ -9,7 +9,7 @@ auto_deploy:
   cluster: sandbox
   service: production
 
-# Give name to deploy command. (Optional)
+# Give name to deployment command. (Optional)
 targets:
   - name: production
     cluster: sandbox
