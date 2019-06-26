@@ -9,6 +9,16 @@ auto_deploy:
   cluster: sandbox
   service: production
 
+# Give name to deploy command. (Optional)
+targets:
+  - name: production
+    cluster: sandbox
+    service: production
+  - name: production-sitemap-refresh
+    cluster: sandbox
+    scheduled_task_rule: sitemap_refresh
+    scheduled_task_target: production
+
 # Target clusters
 clusters:
 
