@@ -1,6 +1,6 @@
 Please deployment setting in `config/deploy.yml` file.
 
-## Sample
+## Example
 
 ```yaml
 # Automatic deployment with GitHub push notification (Optional)
