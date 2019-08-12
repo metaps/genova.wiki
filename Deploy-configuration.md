@@ -6,10 +6,10 @@ Please deployment setting in `config/deploy.yml` file.
 # Give name to deployment command. (Optional)
 targets:
   - name: production
-    cluster: sandbox
-    service: production
+    cluster: production-app
+    service: backend
   - name: production-sitemap-refresh
-    cluster: sandbox
+    cluster: production-app
     scheduled_task_rule: sitemap_refresh
     scheduled_task_target: production
 
@@ -17,12 +17,12 @@ targets:
 clusters:
 
   # Cluster name
-  - name: sandbox
+  - name: production-app
 
     # Run task configuration (Optional)
     run_tasks:
       # Run task name
-      - name: echo
+      - name: greeting
         containers:
           - name: rails
             build:
