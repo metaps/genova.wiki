@@ -6,8 +6,11 @@
 # help
 $ docker-compose run --rm rails thor genova:deploy help run-task
 
-# e.g.
+# command
 $ docker-compose run --rm rails thor genova:deploy run-task -r {repository} -c {cluster} -t {run task}
+
+# e.g.
+$ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app -t greeting
 ```
 Please add `run_tasks` setting to [deploy.yml](https://github.com/metaps/genova/wiki/Deploy-configuration).
 
@@ -17,8 +20,11 @@ Please add `run_tasks` setting to [deploy.yml](https://github.com/metaps/genova/
 # help
 $ docker-compose run --rm rails thor genova:deploy help service
 
-# e.g.
+# command
 $ docker-compose run --rm rails thor genova:deploy -r {repository} -c {cluster} -s {service}
+
+# e.g.
+$ docker-compose run --rm rails thor genova:deploy -r api -c production-app -s backend
 ```
 
 ### Scheduled task deploy
@@ -27,6 +33,9 @@ $ docker-compose run --rm rails thor genova:deploy -r {repository} -c {cluster} 
 # help
 $ docker-compose run --rm rails thor genova:deploy help scheduled-task
 
-# e.g.
+# command
 $ docker-compose run --rm rails thor genova:deploy scheduled-task -r {repository} -c {cluster} --scheduled_task_rule={scheduled_task_rule} --scheduled_task_target={scheduled_task_target}
+
+$ e.g.
+$ docker-compose run --rm rails thor genova:deploy scheduled-task -r api -c production-app --scheduled_task_rule=sitemap_refresh --scheduled_task_target=production
 ```
