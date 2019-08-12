@@ -1,16 +1,15 @@
 ## Directory structure
 
-Directory structure is as follows.
+Please place following files in your application.
 
 ```
-# Application source
 - ./
   - config
     # Deploy configuration
     - deploy.yml
 
     - deploy
-      # Task definition
+      # Task configuration
       - development.yml
       - staging.yml
       - production.yml
