@@ -16,3 +16,17 @@ Please place following files in your application.
 
 * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
 * [Task configuration](https://github.com/metaps/genova/wiki/Task-configuration)
+
+## Setup genova
+
+```
+$ cp config/settings.yml config/settings.local.yml
+
+# Rewrite environment variable.
+$ cp .env.default .env
+
+$ docker-compose build
+$ docker-compose up
+```
+
+* [env configuration](https://github.com/metaps/genova/wiki/env-configuration)
