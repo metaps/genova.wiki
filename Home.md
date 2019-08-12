@@ -1,6 +1,6 @@
 * [Getting Started](https://github.com/metaps/genova/wiki/Getting-Started)
 * Configuration
-  * [env configuration](https://github.com/metaps/genova/wiki/env-configuration)
+  * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
   * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
   * [Task configuration](https://github.com/metaps/genova/wiki/Slack-Interactive-deploy)
 * Deploy
