@@ -19,7 +19,27 @@ clusters:
   # Cluster name
   - name: sandbox
 
-    # Target services (Optional)
+    # Run task configuration (Optional)
+    run_tasks:
+      # Run task name
+      - name: echo
+        containers:
+          - name: rails
+            build:
+              context: ..
+        path: ./deploy/staging.yml
+
+　　　　　# Task deploy settings (Optional)
+        # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECS/Client.html#run_task-instance_method
+        ecs_configuration:
+          overrides:
+            container_overrides:
+              - name: rails
+                command:
+                  - "echo"
+                  - "foobar"
+
+    # Service configuration (Optional)
     services:
 
       # Service name
@@ -53,7 +73,7 @@ clusters:
         # Task definition path
         path: ./deploy/canary.yml
 
-    # Scheduled task definition (Optional)
+    # Scheduled task configuration (Optional)
     scheduled_tasks:
       - rule: sitemap_refresh
         expression: "cron(* * * * ? *)"
