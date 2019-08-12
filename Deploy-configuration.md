@@ -50,13 +50,13 @@ clusters:
 
           # Container name must match name of task definition.
           # https://github.com/metaps/genova/wiki/Task-definition
-          - name: web
+          - name: nginx
             build:
               # Image build relative path 
               context: ..
               # Relative path of Dockerfile from context (Optional)
               dockerfile: Dockerfile
-          - name: app
+          - name: rails
             build:
               context: ..
 
@@ -85,7 +85,6 @@ clusters:
 
           # Container definitions
           containers:
-            ...
 
           # Task definition path
           path: ./deploy/production.yml
