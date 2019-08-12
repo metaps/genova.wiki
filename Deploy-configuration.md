@@ -37,7 +37,7 @@ clusters:
               - name: rails
                 command:
                   - "echo"
-                  - "foobar"
+                  - "Hello!"
 
     # Service configuration (Optional)
     services:
