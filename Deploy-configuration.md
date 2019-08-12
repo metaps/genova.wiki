@@ -27,7 +27,7 @@ clusters:
           - name: rails
             build:
               context: ..
-        path: ./deploy/staging.yml
+        path: ./deploy/production.yml
 
 　　　　　# Task deploy settings (Optional)
         # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECS/Client.html#run_task-instance_method
@@ -43,7 +43,7 @@ clusters:
     services:
 
       # Service name
-      production:
+      api:
 
         # Container composition
         containers:
@@ -71,7 +71,7 @@ clusters:
                 MYSQL_PASSWORD: ${***}
 
         # Task definition path
-        path: ./deploy/canary.yml
+        path: ./deploy/production.yml
 
     # Scheduled task configuration (Optional)
     scheduled_tasks:
