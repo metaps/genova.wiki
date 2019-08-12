@@ -9,4 +9,4 @@
   * [Slack interactive deploy](https://github.com/metaps/genova/wiki/Slack-interactive-deploy)
 * Tips
   * [Encryption of environment variables](https://github.com/metaps/genova/wiki/Encryption-of-environment-variables)
-  * [For developers](https://github.com/metaps/genova/wiki/For-developers)
+* [For developers](https://github.com/metaps/genova/wiki/For-developers)
