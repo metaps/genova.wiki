@@ -2,11 +2,11 @@
 * Configuration
   * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
   * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
-  * [Task configuration](https://github.com/metaps/genova/wiki/Slack-Interactive-deploy)
+  * [Task configuration](https://github.com/metaps/genova/wiki/Task-configuration)
 * Deploy
   * [CLI Deploy](https://github.com/metaps/genova/wiki/CLI-deploy)
   * [Slack interactive deploy](https://github.com/metaps/genova/wiki/GitHub-push-detect-deploy)
-  * [GitHub push detect deploy](https://github.com/metaps/genova/wiki/GitHub-push-detect-deploy)
+  * [GitHub push detect deploy](https://github.com/metaps/genova/wiki/Slack-interactive-deploy)
 * Tips
   * [Encryption of environment variables](https://github.com/metaps/genova/wiki/Encryption-of-environment-variables)
   * [For developers](https://github.com/metaps/genova/wiki/For-developers)
