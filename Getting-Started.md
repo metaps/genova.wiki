@@ -21,8 +21,6 @@ Please place following files in your application.
 
 ```
 $ cp config/settings.yml config/settings.local.yml
-
-# Rewrite environment variable.
 $ cp .env.default .env
 
 $ docker-compose build
