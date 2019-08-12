@@ -1,1 +1,1 @@
-* Getting Started
+* [Getting Started](https://github.com/metaps/genova/wiki/Getting-Started)
