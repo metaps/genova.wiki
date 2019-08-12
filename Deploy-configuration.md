@@ -3,12 +3,6 @@ Please deployment setting in `config/deploy.yml` file.
 ## Example
 
 ```yaml
-# Automatic deployment with GitHub push notification (Optional)
-auto_deploy:
-- branch: master
-  cluster: sandbox
-  service: production
-
 # Give name to deployment command. (Optional)
 targets:
   - name: production
