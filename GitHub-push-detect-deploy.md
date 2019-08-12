@@ -16,7 +16,11 @@ SLACK_API_TOKEN=***
 
 ```yaml
 auto_deploy:
+  # Watch branch
   - branch: {branch}
+    # Deploy target cluster
     cluster: {cluster}
+
+    # Deploy target service
     service: {service}
 ```
