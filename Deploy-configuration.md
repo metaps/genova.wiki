@@ -78,26 +78,26 @@ clusters:
       - rule: sitemap_refresh
         expression: "cron(* * * * ? *)"
         targets:
-        - name: production
+          - name: production
 
-          # (Optional)
-          depend_service: production
+            # (Optional)
+            depend_service: production
 
-          # Container definitions
-          containers:
+            # Container definitions
+            containers:
 
-          # Task definition path
-          path: ./deploy/production.yml
+            # Task definition path
+            path: ./deploy/production.yml
 
-          # (Optional)
-          task_count: 1
+            # (Optional)
+            task_count: 1
 
-          # (Optional)
-          overrides:
-          - name: app
-            command:
-              - "rake"
-              - "sitemap:refresh"
-            environment:
-              - FOO: bar
+            # (Optional)
+            overrides:
+            - name: app
+              command:
+                - "rake"
+                - "sitemap:refresh"
+              environment:
+                - FOO: bar
 ```
