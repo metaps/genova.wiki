@@ -13,3 +13,6 @@ Please place following files in your application.
     - staging.yml
     - production.yml
 ```
+
+* [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
+* [Task configuration](https://github.com/metaps/genova/wiki/Task-configuration)
