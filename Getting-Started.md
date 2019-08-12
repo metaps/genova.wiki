@@ -20,6 +20,7 @@ Please place following files in your application.
 ## Setup genova
 
 ```
+# Please specify GitHub repository account in github.account.
 $ cp config/settings.yml config/settings.local.yml
 $ cp .env.default .env
 
