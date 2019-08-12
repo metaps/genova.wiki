@@ -1,4 +1,4 @@
-## Directory structure
+## Application directory structure
 
 Please place following files in your application.
 
