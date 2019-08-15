@@ -5,9 +5,9 @@ As deployment method, interactive deployment using Slack, CLI, and continuous de
 When you request deployment, starts deployment as follows.
 
 1. Get target repository code
-2. Find Dockerfile from `config/deploy.yml`
+2. Find Dockerfile from deploy configuration (`config/deploy.yml`)
 3. Build Docker and create image
-4. Create new task
+4. Create new task based on task definition (`config/deploy/*.yml`)
 5. Send image to ECR based on new task revision
 6. Request ECS task update
 7. ECS switches to new task
