@@ -8,7 +8,7 @@ When you request deployment, starts deployment as follows.
 2. Find Dockerfile from deploy configuration (`config/deploy.yml`)
 3. Build Docker and create image
 4. Create new task based on task definition (`config/deploy/*.yml`)
-5. Send image to ECR based on new task revision
+5. Send image to ECR based on new task definition
 6. Request ECS task update
 7. ECS switches to new task
 
