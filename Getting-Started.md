@@ -1,3 +1,8 @@
+## Overview
+
+genova is integrated package for deploying applications to ECS. You can deploy services, execute tasks, and execute scheduled tasks.
+As deployment method, interactive deployment using Slack, CLI, or continuous delivery with GitHub is supported.
+
 ## Application directory structure
 
 Please place following files in your application.
