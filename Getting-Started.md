@@ -2,6 +2,15 @@
 
 genova is integrated package for deploying applications to ECS. You can deploy services, execute tasks, and execute scheduled tasks.
 As deployment method, interactive deployment using Slack, CLI, or continuous delivery with GitHub is supported.
+When deployment starts, genova starts building by following steps.
+
+1. Get target repository code
+2. Find Dockerfile from `config/deploy.yml`
+3. Build Docker and create image
+4. Create new task
+5. Send image to ECR based on new task revision
+6. Request ECS task update
+7. ECS switches to new task
 
 ## Application directory structure
 
