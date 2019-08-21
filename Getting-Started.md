@@ -44,4 +44,4 @@ $ docker-compose up
 
 * [env configuration](https://github.com/metaps/genova/wiki/env-configuration)
 
-You can access console at `http://localhost:3000`.
+You can access web console by launching `http://localhost:3000/`.
