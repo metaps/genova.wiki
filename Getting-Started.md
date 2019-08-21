@@ -14,6 +14,20 @@ When you request deployment, starts deployment as follows.
 
 <img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/overview.png" width="50%">
 
+## Features
+
+genova supports following features.
+
+* YAML-based task definition
+  * Compatible with ECS and Fargate
+  * Encrypt environment variables using [KMS](https://aws.amazon.com/kms/)
+* Various deployment methods
+  * CLI Deploy
+  * Slack interactive deploy
+  * GitHub push detect deploy
+* Web console
+* Tagging after deployment
+
 ## Application directory structure
 
 Please place following files in your application.
