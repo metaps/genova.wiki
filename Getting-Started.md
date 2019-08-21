@@ -12,6 +12,8 @@ When you request deployment, starts deployment as follows.
 6. Request ECS task update
 7. ECS switches to new task
 
+<img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/overview.png" width="50%">
+
 ## Application directory structure
 
 Please place following files in your application.
