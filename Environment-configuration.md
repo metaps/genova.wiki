@@ -46,5 +46,5 @@
     ]
 }
 ```
-* ※2: Required if using GitHub deployment. 
-* ※3: Required if using Slack deployment. Value can be checked with slack app console.
+* ※2: Used for auto-deployment with GitHub Webhook.
+* ※3: Used for Slack deployment.
