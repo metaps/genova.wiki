@@ -2,29 +2,29 @@
 
 | Environment name | Default | Required | Description |
 | --- |----| --- | ---|
-| GITHUB_PEM | ~/ssh/id_rsa | Yes | Secret key for getting source code from GitHub. Public keys must be registered in `Keys deploy`. |
-| SECRET_KEY_BASE | | Yes | Rails secret key. |
+| AWS_ACCESS_KEY | | No | (*1) |
 | AWS_REGION | ap-northeast-1 | Yes | |
-| AWS_ACCESS_KEY | | No| Not recommended (*1) |
-| AWS_SECRET_KEY | | No | Not recommended (*1) |
-| GITHUB_SECRET_KEY | | No (*2) | Push used in request source authentication signature at deployment. |
-| RAILS_ENV| development | Yes | |
-| RAILS_SERVE_STATIC_FILES | true | Yes | |
+| AWS_SECRET_KEY | | No | (*1) |
+| GENOVA_URL | http://localhost:3000 | Yes | Console URL |
+| GITHUB_ACCOUNT | | Yes | Account name of GitHub |
+| GITHUB_PEM | ~/ssh/id_rsa | Yes | Secret key for getting source code from GitHub. Public keys must be registered in `Keys deploy`. |
+| GITHUB_SECRET_KEY | | No (*2) | GitHub Webhook secret key |
+| REDIS_DB | 0 | Yes | |
 | REDIS_HOST | redis | Yes | |
 | REDIS_PORT | 6379 | Yes | |
-| REDIS_DB | 0 | Yes | |
-| SLACK_CLIENT_ID | | No (*3) | |
-| SLACK_CLIENT_SECRET | | No (*3) | |
-| SLACK_API_TOKEN | | No (*3) | |
-| SLACK_VERIFICATION_TOKEN | | No (*3) | |
-| SLACK_CHANNEL | | No (*3) | Slack notification channel |
-| GENOVA_URL | http://localhost:3000 | Yes | Console URL |
-| MONGO_HOST | mongo | Yes ||
-| MONGO_PORT | 27017 | Yes | |
+| RAILS_ENV| production | Yes | |
 | MONGO_DB | bot-server_development | Yes | |
 | MONGO_DB_TEST | bot-server_test | Yes | |
+| MONGO_HOST | mongo | Yes ||
+| MONGO_PORT | 27017 | Yes | |
+| SECRET_KEY_BASE | | Yes | Rails secret key. |
+| SLACK_API_TOKEN | | No (*3) | |
+| SLACK_CHANNEL | | No (*3) | Slack notification channel |
+| SLACK_CLIENT_ID | | No (*3) | |
+| SLACK_CLIENT_SECRET | | No (*3) | |
+| SLACK_VERIFICATION_TOKEN | | No (*3) | |
 
-* ※1: Attach following policy to user or instance.
+* ※1: Do not recommend using access key. Please use IAM role.
 ```
 {
     "Version": "2012-10-17",
