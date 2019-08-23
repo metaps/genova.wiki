@@ -21,10 +21,10 @@ Please add `run_tasks` setting to [deploy.yml](https://github.com/metaps/genova/
 $ docker-compose run --rm rails thor genova:deploy help service
 
 # command
-$ docker-compose run --rm rails thor genova:deploy -r {repository} -c {cluster} -s {service}
+$ docker-compose run --rm rails thor genova:deploy service -r {repository} -c {cluster} -s {service}
 
 # e.g.
-$ docker-compose run --rm rails thor genova:deploy -r api -c production-app -s backend
+$ docker-compose run --rm rails thor genova:deploy service -r api -c production-app -s backend
 ```
 
 ### Scheduled task deploy
