@@ -22,7 +22,7 @@ clusters:
     # Run task configuration (Optional)
     run_tasks:
       # Run task name
-      greeting
+      greeting:
         containers:
           - name: rails
             build:
