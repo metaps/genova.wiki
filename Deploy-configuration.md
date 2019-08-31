@@ -2,6 +2,8 @@ Please deployment setting in `config/deploy.yml` file.
 
 ## Example
 
+### Run task
+
 ```yaml
 # Target clusters
 clusters:
@@ -28,6 +30,13 @@ clusters:
                 command:
                   - "echo"
                   - "Hello!"
+```
+
+### Service
+
+```yaml
+clusters:
+  - name: production-app
 
     # Service configuration (Optional)
     services:
@@ -62,6 +71,13 @@ clusters:
 
         # Task definition path
         path: ./deploy/production.yml
+```
+
+### Scheduled task 
+
+```yaml
+clusters:
+  - name: production-app
 
     # Scheduled task configuration (Optional)
     scheduled_tasks:
@@ -90,4 +106,5 @@ clusters:
                 - "sitemap:refresh"
               environment:
                 - FOO: bar
+
 ```
