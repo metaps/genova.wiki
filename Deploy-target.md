@@ -2,6 +2,9 @@ Setting deployment target to `deploy.yml` makes deployment easier.
 
 ```
 targets:
+  - name: db-migrate
+    cluster: production-app
+    run_task: 'db:migrate'
   - name: production
     cluster: production-app
     service: web
