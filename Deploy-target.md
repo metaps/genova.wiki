@@ -5,10 +5,10 @@ targets:
   - name: db-migrate
     cluster: production-app
     run_task: 'db:migrate'
-  - name: production
+  - name: web
     cluster: production-app
     service: web
-  - name: production-sitemap-refresh
+  - name: sitemap-refresh
     cluster: production-app
     scheduled_task_rule: sitemap_refresh
     scheduled_task_target: production
@@ -17,5 +17,5 @@ targets:
 ## CLI Deploy
 
 ```
-$ docker-compose run --rm rails thor genova:deploy target -r {repository} -t=staging -b develop
+$ docker-compose run --rm rails thor genova:deploy target -r {repository} -t=web -b develop
 ```
