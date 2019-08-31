@@ -1,6 +1,6 @@
 Setting deployment target to `deploy.yml` makes deployment easier.
 
-```
+```yaml
 targets:
   - name: db-migrate
     cluster: production-app
@@ -19,3 +19,5 @@ targets:
 ```
 $ docker-compose run --rm rails thor genova:deploy target -r {repository} -t=web -b develop
 ```
+
+Targeting is also available for Slack deployments.
