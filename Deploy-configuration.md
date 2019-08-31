@@ -5,18 +5,30 @@ Please deployment setting in `config/deploy.yml` file.
 ### Run task
 
 ```yaml
-# Target clusters
 clusters:
   # Cluster name
   - name: production
-    # Run task configuration (Optional)
     run_tasks:
-      # Run task name
+      # Task name
       greeting:
         containers:
+          # Container name must match name of task definition.
+          # https://github.com/metaps/genova/wiki/Task-configuration
           - name: rails
             build:
+              # Image build relative path 
               context: ..
+              # Build arguments (Optional)
+              args:
+                MYSQL_HOST: ***.***.***.***
+                MYSQL_DATABASE: ***
+                MYSQL_USER: ***
+                # Private value can be encrypted with KMS
+                # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
+                MYSQL_PASSWORD: ${***}
+              # Relative path of Dockerfile from context (Optional)
+              dockerfile: docker/rails/Dockerfile
+        # Task definition path
         path: ./deploy/production.yml
 　　　　　# Task deploy settings (Optional)
         # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECS/Client.html#run_task-instance_method
@@ -34,32 +46,18 @@ clusters:
 ```yaml
 clusters:
   - name: production
-    # Service configuration (Optional)
     services:
       # Service name
       api:
-        # Container composition
         containers:
-          # Container name must match name of task definition.
-          # https://github.com/metaps/genova/wiki/Task-definition
           - name: nginx
             build:
-              # Image build relative path 
               context: ..
-              # Relative path of Dockerfile from context (Optional)
-              dockerfile: Dockerfile
+              dockerfile: docker/nginx/Dockerfile
           - name: rails
             build:
               context: ..
-              # Build arguments (Optional)
-              args:
-                MYSQL_HOST: ***.***.***.***
-                MYSQL_DATABASE: ***
-                MYSQL_USER: ***
-                # Private value can be encrypted with KMS
-                # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
-                MYSQL_PASSWORD: ${***}
-        # Task definition path
+              dockerfile: docker/rails/Dockerfile
         path: ./deploy/production.yml
 ```
 
@@ -68,7 +66,7 @@ clusters:
 ```yaml
 clusters:
   - name: production
-    # Scheduled task configuration (Optional)
+    # Scheduled task configuration
     scheduled_tasks:
       - rule: sitemap_refresh
         expression: "cron(* * * * ? *)"
@@ -76,8 +74,10 @@ clusters:
           - name: production
             # (Optional)
             depend_service: production
-            # Container definitions
             containers:
+              build:
+                context: ..
+                dockerfile: docker/rails/Dockerfile
             # Task definition path
             path: ./deploy/production.yml
             # (Optional)
