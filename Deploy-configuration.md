@@ -7,10 +7,8 @@ Please deployment setting in `config/deploy.yml` file.
 ```yaml
 # Target clusters
 clusters:
-
   # Cluster name
   - name: production-app
-
     # Run task configuration (Optional)
     run_tasks:
       # Run task name
@@ -20,7 +18,6 @@ clusters:
             build:
               context: ..
         path: ./deploy/production.yml
-
 　　　　　# Task deploy settings (Optional)
         # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECS/Client.html#run_task-instance_method
         ecs_configuration:
@@ -37,16 +34,12 @@ clusters:
 ```yaml
 clusters:
   - name: production-app
-
     # Service configuration (Optional)
     services:
-
       # Service name
       api:
-
         # Container composition
         containers:
-
           # Container name must match name of task definition.
           # https://github.com/metaps/genova/wiki/Task-definition
           - name: nginx
@@ -58,17 +51,14 @@ clusters:
           - name: rails
             build:
               context: ..
-
               # Build arguments (Optional)
               args:
                 MYSQL_HOST: ***.***.***.***
                 MYSQL_DATABASE: ***
                 MYSQL_USER: ***
-
                 # Private value can be encrypted with KMS
                 # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
                 MYSQL_PASSWORD: ${***}
-
         # Task definition path
         path: ./deploy/production.yml
 ```
@@ -78,26 +68,20 @@ clusters:
 ```yaml
 clusters:
   - name: production-app
-
     # Scheduled task configuration (Optional)
     scheduled_tasks:
       - rule: sitemap_refresh
         expression: "cron(* * * * ? *)"
         targets:
           - name: production
-
             # (Optional)
             depend_service: production
-
             # Container definitions
             containers:
-
             # Task definition path
             path: ./deploy/production.yml
-
             # (Optional)
             task_count: 1
-
             # (Optional)
             overrides:
             - name: app
@@ -106,5 +90,4 @@ clusters:
                 - "sitemap:refresh"
               environment:
                 - FOO: bar
-
 ```
