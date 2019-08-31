@@ -3,16 +3,6 @@ Please deployment setting in `config/deploy.yml` file.
 ## Example
 
 ```yaml
-# Give name to deployment command. (Optional)
-targets:
-  - name: production
-    cluster: production-app
-    service: backend
-  - name: production-sitemap-refresh
-    cluster: production-app
-    scheduled_task_rule: sitemap_refresh
-    scheduled_task_target: production
-
 # Target clusters
 clusters:
 
