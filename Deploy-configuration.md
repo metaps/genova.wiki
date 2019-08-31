@@ -8,7 +8,7 @@ Please deployment setting in `config/deploy.yml` file.
 # Target clusters
 clusters:
   # Cluster name
-  - name: production-app
+  - name: production
     # Run task configuration (Optional)
     run_tasks:
       # Run task name
@@ -33,7 +33,7 @@ clusters:
 
 ```yaml
 clusters:
-  - name: production-app
+  - name: production
     # Service configuration (Optional)
     services:
       # Service name
@@ -67,7 +67,7 @@ clusters:
 
 ```yaml
 clusters:
-  - name: production-app
+  - name: production
     # Scheduled task configuration (Optional)
     scheduled_tasks:
       - rule: sitemap_refresh
