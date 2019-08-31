@@ -9,4 +9,5 @@
 * Tips
   * [Web console](https://github.com/metaps/genova/wiki/Web-console)
   * [Encryption of environment variables](https://github.com/metaps/genova/wiki/Encryption-of-environment-variables)
+  * [Deploy target](https://github.com/metaps/genova/wiki/Deploy-target)
 * [For developers](https://github.com/metaps/genova/wiki/For-developers)
