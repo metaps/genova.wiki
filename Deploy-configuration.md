@@ -94,6 +94,10 @@ clusters:
             # (Optional)
             task_count: 1
             # (Optional)
+            enabled: true
+            # (Optional)
+            description: Greeting
+            # (Optional)
             overrides:
             - name: app
               command:
