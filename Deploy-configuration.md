@@ -31,11 +31,11 @@ clusters:
         # Task definition path
         path: ./deploy/production.yml
 　　　　　# (Optional)
-          container_overrides:
-            - name: rails
-              command:
-                - "echo"
-                - "Hello!"
+        container_overrides:
+          - name: rails
+            command:
+              - "echo"
+              - "Hello!"
 ```
 
 ### Service
