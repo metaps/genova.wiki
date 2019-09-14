@@ -30,15 +30,12 @@ clusters:
               dockerfile: docker/rails/Dockerfile
         # Task definition path
         path: ./deploy/production.yml
-　　　　　# Task deploy settings (Optional)
-        # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECS/Client.html#run_task-instance_method
-        ecs_configuration:
-          overrides:
-            container_overrides:
-              - name: rails
-                command:
-                  - "echo"
-                  - "Hello!"
+　　　　　# (Optional)
+          container_overrides:
+            - name: rails
+              command:
+                - "echo"
+                - "Hello!"
 ```
 
 ### Service
