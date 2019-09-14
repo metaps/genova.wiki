@@ -92,7 +92,7 @@ clusters:
             # Task definition path
             path: ./deploy/production.yml
             # (Optional)
-            task_count: 1
+            desired_count: 1
             # (Optional)
             enabled: true
             # (Optional)
