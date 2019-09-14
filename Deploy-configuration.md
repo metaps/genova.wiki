@@ -67,7 +67,7 @@ clusters:
         # (Optional)
         minimum_healthy_percent: 100
         # (Optional)
-        maximum_healthy_percent: 200
+        maximum_percent: 200
         # (Optional)
         health_check_grace_period_seconds: 300
 ```
