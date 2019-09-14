@@ -100,6 +100,8 @@ clusters:
             # (Optional)
             overrides:
             - name: app
+              # Override task role (Optional)
+              task_role: EcsTaskExecutionRole
               command:
                 - "rake"
                 - "sitemap:refresh"
