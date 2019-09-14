@@ -59,6 +59,11 @@ clusters:
               context: ..
               dockerfile: docker/rails/Dockerfile
         path: ./deploy/production.yml
+
+        # (Optional)
+        desired_count: 1
+        # (Optional)
+        force_new_deployment: true
 ```
 
 ### Scheduled task 
