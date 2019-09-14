@@ -97,11 +97,13 @@ clusters:
             enabled: true
             # (Optional)
             description: Greeting
+            # Override task role (Optional)
+            task_role: EcsTaskExecutionRole
+            # CloudWatch Events IAM role (Optional)
+            cloudwatch_event_iam_role: ecsEventsRole
             # (Optional)
             overrides:
             - name: app
-              # Override task role (Optional)
-              task_role: EcsTaskExecutionRole
               command:
                 - "rake"
                 - "sitemap:refresh"
