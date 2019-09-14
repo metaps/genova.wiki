@@ -64,6 +64,10 @@ clusters:
         desired_count: 1
         # (Optional)
         force_new_deployment: true
+        # (Optional)
+        minimum_healthy_percent: 100
+        # (Optional)
+        maximum_healthy_percent: 200
 ```
 
 ### Scheduled task 
