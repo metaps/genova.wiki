@@ -30,6 +30,8 @@ clusters:
               dockerfile: docker/rails/Dockerfile
         # Task definition path
         path: ./deploy/production.yml
+        # "ec2" or "fargate" (Optional)
+        launch_type: ec2
         # (Optional)
         desired_count: 1
 　　　　　# (Optional)
@@ -90,6 +92,8 @@ clusters:
                 dockerfile: docker/rails/Dockerfile
             # Task definition path
             path: ./deploy/production.yml
+            # "ec2" or "fargate" (Optional)
+            launch_type: ec2
             # (Optional)
             desired_count: 1
             # (Optional)
