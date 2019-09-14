@@ -30,6 +30,8 @@ clusters:
               dockerfile: docker/rails/Dockerfile
         # Task definition path
         path: ./deploy/production.yml
+        # (Optional)
+        desired_count: 1
 　　　　　# (Optional)
         container_overrides:
           - name: rails
