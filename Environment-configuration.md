@@ -46,5 +46,5 @@ Please define environment variables in `.env`.
     ]
 }
 ```
-* ※2: Used for auto-deployment with GitHub Webhook.
-* ※3: Used for Slack deployment.
+* ※2: When auto-deployment with GitHub Webhook.
+* ※3: When deploying Slack.
