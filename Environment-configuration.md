@@ -1,4 +1,4 @@
-.env file, please define environment variables.
+Please define environment variables in `.env`.
 
 | Environment name | Default | Required | Description |
 | --- |----| --- | ---|
