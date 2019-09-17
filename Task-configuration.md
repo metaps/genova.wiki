@@ -1,6 +1,8 @@
-For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
+Create task definition file in `config/deploy/{task}.yml`.
 
 ## Sample
+
+For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
 
 ```yaml
 family: sandbox-productiton
