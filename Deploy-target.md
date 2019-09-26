@@ -17,7 +17,7 @@ targets:
 ## CLI Deploy
 
 ```
-$ docker-compose run --rm rails thor genova:deploy target -r {repository} -t=web -b develop
+$ docker-compose run --rm rails thor genova:deploy service -r {repository} -t=web -b develop
 ```
 
 Targeting is also available for Slack deployments.
