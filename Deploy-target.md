@@ -18,10 +18,10 @@ targets:
 
 ```
 
-# Scheduled task deploy
+# Scheduled task
 $ docker-compose run --rm rails thor genova:deploy scheduled-task -r {repository} -t=sitemap-refresh -b develop
 
-# Service deploy
+# Service
 $ docker-compose run --rm rails thor genova:deploy service -r {repository} -t=web -b develop
 
 # Run task
