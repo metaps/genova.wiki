@@ -10,7 +10,7 @@ network_mode: bridge
 container_definitions:
 - name: web
   image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/frontend-web:{{tag}}
-  memory: 1024
+  memory: 512
   port_mappings:
   - container_port: 3000
     host_port: 0
