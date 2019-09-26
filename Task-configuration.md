@@ -6,7 +6,6 @@ For available parameters see [Task Definition Parameters](http://docs.aws.amazon
 
 ```yaml
 family: frontend
-task_role_arn: ""
 network_mode: bridge
 container_definitions:
 - name: web
