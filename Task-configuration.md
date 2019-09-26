@@ -12,7 +12,7 @@ container_definitions:
   image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/frontend-web:{{tag}}
   memory: 512
   port_mappings:
-  - container_port: 3000
+  - container_port: 80
     host_port: 0
     protocol: tcp
   essential: true
