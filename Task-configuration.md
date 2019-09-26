@@ -5,12 +5,12 @@ Create task definition file in `config/deploy/{task}.yml`.
 For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
 
 ```yaml
-family: sandbox-productiton
+family: frontend
 task_role_arn: ""
 network_mode: bridge
 container_definitions:
-- name: app
-  image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/sandbox-app-production:{{tag}}
+- name: web
+  image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/frontend-web:{{tag}}
   memory: 1024
   port_mappings:
   - container_port: 3000
@@ -27,7 +27,7 @@ container_definitions:
     options:
       fluentd-address: ***:24224
       fluentd-async-connect: "true"
-      tag: docker.sandbox-app-production
+      tag: docker.frontend-web
 ```
 
 ## Register new task
