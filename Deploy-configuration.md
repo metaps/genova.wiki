@@ -82,22 +82,25 @@ clusters:
     scheduled_tasks:
       - rule: sitemap_refresh
         expression: "cron(* * * * ? *)"
+        # (Optional)
+        enabled: true
+        # (Optional)
+        description: Greeting
         targets:
           - name: production
             # (Optional)
             depend_service: production
             containers:
-              build:
-                context: ..
-                dockerfile: docker/rails/Dockerfile
+              - name: container
+                build:
+                  context: ..
+                  dockerfile: docker/rails/Dockerfile
             # Task definition path
             path: ./deploy/production.yml
             # "ec2" or "fargate" (Optional)
             launch_type: ec2
             # (Optional)
             desired_count: 1
-            # (Optional)
-            enabled: true
             # (Optional)
             description: Greeting
             # Override task role (Optional)
