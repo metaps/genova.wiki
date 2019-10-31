@@ -14,10 +14,10 @@ If you want to deploy from Slack, you need to create a [Slack app](https://api.s
       * `Always Show My Bot as Online`: `On`
       * Press `Add a Bot User`
     * `Features - OAuth & Permissions`
-      * `Install App to Workspace`
-        * In Authorize page, specify deploy channel to activate Bot.
       * `Redirect URLs`
-　　　　　* `Redirect URLs`: `https://{HOST}/api/v1/slack/auth`
+        * Press `Add New Redirect URL`
+        * `Redirect URLs`: `https://{HOST}/api/v1/slack/auth`
+        * Press `Add` and `Save URLs`
 2. Open `.env` file and add value displayed in Slack app.
     * `SLACK_CLIENT_ID`
     * `SLACK_CLIENT_SECRET`
@@ -29,6 +29,7 @@ If you want to deploy from Slack, you need to create a [Slack app](https://api.s
   * `Settings - Manage Distribution`
     * Please open `Sharable URL` in your browser.
       * In Authorize page, specify deploy channel to activate Bot.
+  
 
 You can execute deploy command with slack.
 
