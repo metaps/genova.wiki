@@ -6,18 +6,19 @@ If you want to deploy from Slack, you need to create a [Slack app](https://api.s
 1. Create　Slack app.
     * `Features - Interactive Components`
         * Change toggle On
-        * `Request URL`: `https://{HOST}/api/v1/slack/post`
+            * `Request URL`: `https://{HOST}/api/v1/slack/post`
         * Press `Save changes`
     * `Features - Bot Users`
-        * `Display name`: Your Bot name (e.g. `genova`)
-        * `Default username`: Your Bot name
-        * `Always Show My Bot as Online`: `On`
         * Press `Add a Bot User`
+            * `Display name`: Your Bot name
+            * `Default username`: Your Bot user name
+            * `Always Show My Bot as Online`: `On`
+        * Press `Add Bot User`
     * `Features - OAuth & Permissions`
         * `Redirect URLs`
             * Press `Add New Redirect URL`
-            * `Redirect URLs`: `https://{HOST}/api/v1/slack/auth`
-            * Press `Add` and `Save URLs`
+                * `Redirect URLs`: `https://{HOST}/api/v1/slack/auth`
+                * Press `Add` and `Save URLs`
 2. Open `.env` file and add value displayed in Slack app.
     * `SLACK_CLIENT_ID`
     * `SLACK_CLIENT_SECRET`
@@ -27,6 +28,7 @@ If you want to deploy from Slack, you need to create a [Slack app](https://api.s
 4. App authentication.
     * `Settings - Manage Distribution`
         * Please open `Sharable URL` in your browser.
+            * Press `Allow`.
             * If authentication is successful, `team_id` will be create.
 5. Get OAuth token.
     * `Features - OAuth & Permissions`
