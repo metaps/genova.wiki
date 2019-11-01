@@ -21,18 +21,16 @@ If you want to deploy from Slack, you need to create a [Slack app](https://api.s
 2. Open `.env` file and add value displayed in Slack app.
     * `SLACK_CLIENT_ID`
     * `SLACK_CLIENT_SECRET`
-    * `SLACK_API_TOKEN` (`Features - OAuth & Permissions - Bot User OAuth Access Token`)
     * `SLACK_CHANNEL`
     * `SLACK_VERIFICATION_TOKEN`
 3. Execute `docker-compose stop && docker-compose up -d`.
 4. App authentication.
     * `Settings - Manage Distribution`
         * Please open `Sharable URL` in your browser.
-            * In Authorize page, specify deploy channel to activate Bot.
-            * If authentication is successful, team_id will be issued.
+            * If authentication is successful, `team_id` will be create.
 5. Get OAuth token.
     * `Features - OAuth & Permissions`
-        * Set the value of `Bot User OAuth Access Token` to `SLACK_API_TOKEN` in `.env`.  
+        * Set value of `Bot User OAuth Access Token` to `SLACK_API_TOKEN` in `.env`.  
 6. Execute `docker-compose stop && docker-compose up -d`.
 
 You can execute deploy command with slack.
