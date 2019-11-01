@@ -10,7 +10,7 @@ If you want to deploy from Slack, you need to create a [Slack app](https://api.s
         * Press `Save changes`
     * `Features - Bot Users`
         * Press `Add a Bot User`
-            * `Display name`: Your Bot name
+            * `Display name`: Your Bot name (e.g. `genova`)
             * `Default username`: Your Bot user name
             * `Always Show My Bot as Online`: `On`
         * Press `Add Bot User`
