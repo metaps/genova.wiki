@@ -23,6 +23,8 @@ Please define environment variables in `.env`.
 | SLACK_CHANNEL | | No (*3) | Slack notification channel |
 | SLACK_CLIENT_ID | | No (*3) | |
 | SLACK_CLIENT_SECRET | | No (*3) | |
+| SLACK_HOST | slack | No | |
+| SLACK_PORT | 9292 | No | |
 | SLACK_VERIFICATION_TOKEN | | No (*3) | |
 
 * ※1: Do not recommend using access key. Please use IAM role.
