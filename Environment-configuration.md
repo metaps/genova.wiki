@@ -3,9 +3,9 @@ Please define environment variables in `.env`.
 | Environment name | Default | Required | Description |
 | --- |----| --- | ---|
 | AWS_ACCESS_KEY | | No | (*1) |
-| AWS_ACCOUNT_ID | | No | (*2) |
+| AWS_ACCOUNT_ID | (Account number of current environment) | No | (*2) |
 | AWS_REGION | ap-northeast-1 | Yes | |
-| AWS_SECRET_KEY | (Account number of current environment) | No | (*1) |
+| AWS_SECRET_KEY | | No | (*1) |
 | DOCKER_RESTART | always | Yes | Docker restart mode |
 | GENOVA_URL | http://localhost:3000 | Yes | Console URL |
 | GITHUB_ACCOUNT | | Yes | Account name of GitHub |
