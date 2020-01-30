@@ -50,6 +50,6 @@ Please define environment variables in `.env`.
     ]
 }
 ```
-* ※2: AWS account number. Default is use account number of current environment.
+* ※2: AWS account number.
 * ※3: When auto-deployment with GitHub Webhook.
 * ※4: When deploying Slack.
