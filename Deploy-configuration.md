@@ -30,10 +30,22 @@ clusters:
               dockerfile: docker/rails/Dockerfile
         # Task definition path
         path: ./deploy/production.yml
-        # "ec2" or "fargate" (Optional)
-        launch_type: ec2
+        # "EC2" or "FARGATE" (Optional)
+        launch_type: EC2
         # (Optional)
         desired_count: 1
+        # (Optional)
+        group: "greeting"
+        # Required if network mode is awsvpc
+        network_configuration:
+          awsvpc_configuration:
+            subnets:
+              - "subnet-***"
+　　　　　　  # (Optional)
+            security_groups:
+              - "sg-"
+　　　　　　  # (Optional)
+　          assign_public_ip: DISABLED
 　　　　　# (Optional)
         container_overrides:
           - name: rails
@@ -97,8 +109,8 @@ clusters:
                   dockerfile: docker/rails/Dockerfile
             # Task definition path
             path: ./deploy/production.yml
-            # "ec2" or "fargate" (Optional)
-            launch_type: ec2
+            # "EC2" or "FARGATE" (Optional)
+            launch_type: EC2
             # (Optional)
             desired_count: 1
             # (Optional)
