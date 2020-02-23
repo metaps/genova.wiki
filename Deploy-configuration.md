@@ -35,15 +35,15 @@ clusters:
         # (Optional)
         desired_count: 1
         # (Optional)
-        group: "greeting"
+        group: greeting
         # Required if network mode is awsvpc
         network_configuration:
           awsvpc_configuration:
             subnets:
-              - "subnet-***"
+              - subnet-***
 　　　　　　  # (Optional)
             security_groups:
-              - "sg-"
+              - sg-***
 　　　　　　  # (Optional)
 　          assign_public_ip: DISABLED
 　　　　　# (Optional)
