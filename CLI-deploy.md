@@ -7,7 +7,7 @@
 $ docker-compose run --rm rails thor genova:deploy help run-task
 
 # command
-$ docker-compose run --rm rails thor genova:deploy run-task -r {repository} -c {cluster} --run-task {run task} --override-container {override container} --override-command {override command}
+$ docker-compose run --rm rails thor genova:deploy run-task -r {repository} -c {cluster} --run-task {run task}
 
 # e.g.
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting
