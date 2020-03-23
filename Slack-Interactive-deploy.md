@@ -48,4 +48,4 @@ https://api.slack.com/apps?new_classic_app=1
     ```
     $ docker-compose stop && docker-compose up -d
     ```
-7. Open deployment channel and add Bot from `Add app`.Make sure that help is displayed by typing `{bot name} help`.
+7. Open deployment channel and add Bot from `Add app`. Make sure that help is displayed by typing `{bot name} help`.
