@@ -1,15 +1,17 @@
-Environment variables can be encrypted and defined in tasks.
+Secret values can be passed to environment variables using SSM or KMS.
 
-## Encrypt
+## When using KMS
 
-First you need to create master key with [KMS](https://aws.amazon.com/kms/).
+### Encrypt
+
+First, create [KMS key](https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html) for encryption.
 
 ```bash
 $ docker-compose run --rm rails thor genova:env encrypt --master-key=[MASTER-KEY] --value='[VALUE]'
 Encrypted value: ${...}
 ```
 
-## Decrypt
+### Decrypt
 
 ```bash
 $ docker-compose run --rm rails thor genova:env decrypt --value='${[VALUE]}'
