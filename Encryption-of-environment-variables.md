@@ -10,10 +10,10 @@ SSM parameter can be specified in `environment` of task definition.
 
 ```
 container_definitions:
-- name: web
-  environemnt:
-    - name: MYSQL_PASSWORD
-      value_from: production/database/password/master
+  - name: web
+    environemnt:
+      - name: MYSQL_PASSWORD
+        value_from: production/database/password/master
 ```
 
 ## When using KMS
@@ -34,10 +34,10 @@ Encrypted value can be specified in `environment` of task definition.
 
 ```
 container_definitions:
-- name: web
-  environemnt:
-    - name: MYSQL_PASSWORD
-      value: ${...}
+  - name: web
+    environemnt:
+      - name: MYSQL_PASSWORD
+        value: ${...}
 ```
 
 ### Decrypt
