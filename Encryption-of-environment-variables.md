@@ -4,7 +4,7 @@ Secret values can be passed to environment variables using SSM or KMS.
 
 ### Encrypt
 
-First, create KMS key for encryption.
+First, create KMS alias key for encryption.
 
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-alias.html
