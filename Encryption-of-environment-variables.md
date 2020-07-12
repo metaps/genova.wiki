@@ -29,6 +29,6 @@ container_definitions:
 ### Decrypt
 
 ```bash
-$ docker-compose run --rm rails thor genova:env decrypt --value='${[VALUE]}'
+$ docker-compose run --rm rails thor genova:env decrypt --value=${[VALUE]}
 Decrypted value: ...
 ```
