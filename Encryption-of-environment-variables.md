@@ -14,6 +14,18 @@ $ docker-compose run --rm rails thor genova:env encrypt --master-key=[KMS ALIAS 
 Encrypted value: ${...}
 ```
 
+Encrypted value can be specified in `environment` of task definition.
+
+```
+family: app
+network_mode: bridge
+container_definitions:
+- name: web
+  environemnt:
+    - name: MYSQL_PASSWORD
+      value: ${...}
+```
+
 ### Decrypt
 
 ```bash
