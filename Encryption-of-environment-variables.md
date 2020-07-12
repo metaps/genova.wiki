@@ -18,8 +18,6 @@ container_definitions:
 
 ## When using KMS
 
-### Encrypt
-
 First, create KMS alias key for encryption.
 
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html
@@ -38,11 +36,4 @@ container_definitions:
     environemnt:
       - name: MYSQL_PASSWORD
         value: ${...}
-```
-
-### Decrypt
-
-```bash
-$ docker-compose run --rm rails thor genova:env decrypt --value=${[VALUE]}
-Decrypted value: ...
 ```
