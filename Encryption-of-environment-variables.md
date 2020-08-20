@@ -11,7 +11,7 @@ SSM parameter can be specified in `environment` of task definition.
 ```
 container_definitions:
   - name: web
-    environemnt:
+    secrets:
       - name: MYSQL_PASSWORD
         value_from: production/database/password/master
 ```
