@@ -39,7 +39,6 @@ Please define environment variables in `.env`.
             "Action": [
                 "iam:GetRole",
                 "iam:PassRole",
-                "sts:GetCallerIdentity"
                 "kms:*",
                 "ecs:*",
                 "ecr:*",
