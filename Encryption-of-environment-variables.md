@@ -24,8 +24,13 @@ First, create KMS alias key for encryption.
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-alias.html
 
 ```
+# Encrypt
 $ docker-compose run --rm rails thor genova:env encrypt --master-key=[KMS ALIAS NAME] --value=[VALUE]
 Encrypted value: ${...}
+
+# Decrypt
+$ docker-compose run --rm rails thor genova:env decrypt --value='${...}'
+Decrypted value: xxx
 ```
 
 Encrypted value can be specified in `environment` of task definition.
