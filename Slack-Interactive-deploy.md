@@ -34,7 +34,7 @@ https://api.slack.com/apps?new_classic_app=1
 
 3. Execute following command.
     ```
-    $ docker-compose stop && docker-compose up -d.
+    $ docker-compose stop && docker-compose up -d
     ```
 4. App authentication.
     * `Settings - Manage Distribution`
