@@ -45,6 +45,7 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
         * Press `Subscribe to bot events`.
         * Press `Add Bot User Event` and add `app_mention`.
         * Press `Save changes`
+7. Open deployment channel in Slack. Type `@{BOT} help` and if you see help, you've succeeded!
 
 ## Classic mode (Deprecated)
 
