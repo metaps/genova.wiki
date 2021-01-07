@@ -8,16 +8,16 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
 1. Create a new app from Slack app.
     * https://api.slack.com/apps
 2. Change settings of Slack app as follows.
-    * `Features - Interactivity & Shortcuts`
+    * Features - Interactivity & Shortcuts
         * Turn on `Interactivity` toggle.
         * `Requests URL`: `https://{HOST}/api/v2/slack/post`
         * Press `Save changes`
-    * `Features - App Home`
+    * Features - App Home
         * `Your App’s Presence in Slack`
         * Turn on `Always Show My Bot as Online` toggle.
-    * `Features - OAuth & Permissions`
-        * `OAuth Tokens & Redirect URLs`
-            * `Redirect URLs`
+    * Features - OAuth & Permissions
+        * OAuth Tokens & Redirect URLs
+            * Redirect URLs
                 * Press `Add New Redirect URL`
                     * `Redirect URLs`: `https://{HOST}/api/v2/slack/auth`
                     * Press `Add` and `Save URLs`
@@ -38,11 +38,11 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
     $ docker-compose stop && docker-compose up -d
     ```
 6. Change settings of Slack app as follows.
-    * `Settings - Manage Distribution`
-        * `Share Your App with Your Workspace`
+    * Settings - Manage Distribution
+        * Share Your App with Your Workspace
             * Press `Add to Slack`.
             * If authentication is successful, a JSON containing `team_id` will be returned.
-    * `Features - Event Subscriptions`
+    * Features - Event Subscriptions
         * Turn on `Enable Events` toggle.
         * `Requests URL`: `https://{HOST}/api/v2/slack/event`
         * Press `Subscribe to bot events`.
