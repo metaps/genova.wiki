@@ -12,7 +12,7 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
         * Turn on `Interactivity` toggle.
         * `Requests URL`: `https://{HOST}/api/v2/slack/post`
         * Press `Save changes`
-    * Features - App Home
+    * Features - App Home (Optional)
         * Your App’s Presence in Slack
             * Turn on `Always Show My Bot as Online` toggle.
     * Features - OAuth & Permissions
