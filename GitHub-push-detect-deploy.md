@@ -2,7 +2,7 @@ If you want to execute deploy from GitHub push, register webhook URL.
 
 1. Please add Webhook on GitHub. Open `Settings` -> `Webhooks` in repository page on GitHub.
 
-    * Payload URL: `https://{YOUR_HOST}/api/v1/github/push`
+    * Payload URL: `https://{YOUR_HOST}/api/v2/github/push`
     * Content type: `application/json`
     * Secret: `{GITHUB_SECRET_KEY}`
     * Which events would you like to trigger this webhook?: `Just the push event.`
