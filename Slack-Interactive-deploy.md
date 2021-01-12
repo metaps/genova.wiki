@@ -12,9 +12,6 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
         * Turn on `Interactivity` toggle.
         * `Requests URL`: `https://{HOST}/api/v2/slack/post`
         * Press `Save changes`
-    * Features - App Home (Optional)
-        * Your App’s Presence in Slack
-            * Turn on `Always Show My Bot as Online` toggle.
     * Features - OAuth & Permissions
         * OAuth Tokens & Redirect URLs
             * Redirect URLs
@@ -25,6 +22,9 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
             * Bot Token Scopes
                 * Press `Add an OAuth Scope` to add `app_mentions:read`, `chat:write`. 
                 * Press `Install to Workspace`
+    * Features - App Home (Optional)
+        * Your App’s Presence in Slack
+            * Turn on `Always Show My Bot as Online` toggle.
 3. Open Slack and add app to channel where you want to add the deploy bot.
 4. Open `.env` file and add app's credentials.
     * `SLACK_API_TOKEN`: Specify `Bot User OAuth Access Token` on `OAuth & Permissions` page.
