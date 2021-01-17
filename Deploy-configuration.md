@@ -111,7 +111,6 @@ clusters:
             path: ./deploy/production.yml
             # "EC2" or "FARGATE" (Optional)
             launch_type: EC2
-
             # Required if network mode is awsvpc
             network_configuration:
               awsvpc_configuration:
