@@ -111,6 +111,17 @@ clusters:
             path: ./deploy/production.yml
             # "EC2" or "FARGATE" (Optional)
             launch_type: EC2
+
+            # Required if network mode is awsvpc
+            network_configuration:
+              awsvpc_configuration:
+                subnets:
+                  - subnet-***
+　　　　　　      # (Optional)
+                security_groups:
+                  - sg-***
+　　　　　    　  # (Optional)
+    　          assign_public_ip: DISABLED
             # (Optional)
             desired_count: 1
             # (Optional)
