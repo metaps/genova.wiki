@@ -112,6 +112,7 @@ To restrict users, add the `slack.permissions` parameter to` config/settings.loc
 ```
 slack:
   permissions:
+    # Allow all clusters
     - cluster: 'production-api'
       allow_users:
         - 'naomichi-y'
