@@ -1,7 +1,7 @@
 In this section, will show you how to deploy interactively from Slack.
 To set up a Slack deployment, you need to have permission to create a Slack app.
 
-<img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/slack_deploy.png" width="50%">
+<img src="https://user-images.githubusercontent.com/1632478/105636936-023ffb00-5eae-11eb-8574-7eb217b29812.png" width="50%">
 
 ## Integration
 
