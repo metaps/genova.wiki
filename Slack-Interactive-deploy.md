@@ -3,7 +3,9 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
 
 <img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/slack_deploy.png" width="50%">
 
-## OAuth 2
+## Integration
+
+### OAuth 2
 
 1. Create a new app from Slack app.
     * https://api.slack.com/apps
@@ -50,7 +52,7 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
         * Press `Save changes`
 7. Open deployment channel in Slack. Type `@{BOT} help` and if you see help, you've succeeded!
 
-## Classic mode (Deprecated)
+### Classic mode (Deprecated)
 
 Classic mode is a specification that will be deprecated in Slack in the future.
 
@@ -101,3 +103,26 @@ Classic mode is a specification that will be deprecated in Slack in the future.
     $ docker-compose stop && docker-compose up -d
     ```
 8. Open deployment channel and add Bot from `Add app`. Make sure that help is displayed by typing `{bot name} help`.
+
+## Deploy permission
+
+You can limit clusters that can be deployed per Slack user account.
+To restrict users, add the `slack.permissions` parameter to` config/settings.local.yml`.
+
+```
+slack:
+  permissions:
+    - cluster: 'production-api'
+      allow_users:
+        - 'naomichi-y'
+
+    # Allow all clusters starting with `staging-`
+    - cluster: 'staging-*'
+      allow_users:
+        - 'naomichi-y'
+
+    # Allow all clusters
+    - cluster: '*'
+      allow_users:
+        - 'naomichi-y'
+```
