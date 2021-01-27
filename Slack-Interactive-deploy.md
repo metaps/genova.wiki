@@ -22,7 +22,7 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
                     * Press `Add` and `Save URLs`
         * Scopes
             * Bot Token Scopes
-                * Press `Add an OAuth Scope` to add `app_mentions:read`, `chat:write`, `users.info`. 
+                * Press `Add an OAuth Scope` to add `app_mentions:read`, `chat:write`, `users:read`. 
                 * Press `Install to Workspace`
     * Features - App Home (Optional)
         * Your App’s Presence in Slack
