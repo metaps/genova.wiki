@@ -106,24 +106,29 @@ Classic mode is a specification that will be deprecated in Slack in the future.
 
 ## Deploy permission
 
-You can limit clusters that can be deployed per Slack user account.
-To restrict users, add the `slack.permissions` parameter to` config/settings.local.yml`.
+You can limit deployment target for each Slack user account.
+If you add permission parameter, all default behavior will be denied.
 
 ```
 slack:
   permissions:
-    # Allow all clusters
-    - cluster: 'production-api'
+    # Allow all
+    - policy: 'repository|cluster'
+      resources:
+        - 'production-api'
       allow_users:
         - 'naomichi-y'
 
-    # Allow all clusters starting with `staging-`
-    - cluster: 'staging-*'
+    # Allow all starting with `staging-`
+    - policy: 'repository|cluster'
+      resources:
+        - 'staging-*'
       allow_users:
         - 'naomichi-y'
 
-    # Allow all clusters
-    - cluster: '*'
+    # Allow all
+    - policy: 'repository|cluster'
+      resources: '*'
       allow_users:
         - 'naomichi-y'
 ```
