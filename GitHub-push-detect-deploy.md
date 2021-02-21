@@ -21,5 +21,6 @@ auto_deploy:
     cluster: {cluster}
 
     # Deploy target service
-    service: {service}
+    services:
+      - {service}
 ```
