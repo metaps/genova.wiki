@@ -117,18 +117,18 @@ slack:
       resources:
         - 'production-api'
       allow_users:
-        - 'naomichi-y'
+        - 'U***'
 
     # Allow all starting with `staging-`
     - policy: 'repository|cluster'
       resources:
         - 'staging-*'
       allow_users:
-        - 'naomichi-y'
+        - 'U***'
 
     # Allow all
     - policy: 'repository|cluster'
       resources: '*'
       allow_users:
-        - 'naomichi-y'
+        - 'U***'
 ```
