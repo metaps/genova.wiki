@@ -20,6 +20,7 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
                 * Press `Add New Redirect URL`
                     * `Redirect URLs`: `https://{HOST}/api/v2/slack/auth`
                     * Press `Add` and `Save URLs`
+            * Press `Install to workspace`.
         * Scopes
             * Bot Token Scopes
                 * Press `Add an OAuth Scope` to add `app_mentions:read`, `chat:write`, `users:read`. 
