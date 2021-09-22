@@ -20,7 +20,6 @@ container_definitions:
 
 *Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store is recommended.*
 
-秘密の値を暗号化するためのKMS鍵の埋め込みは非推奨です。SSMパラメータストアの使用を推奨します。
 First, create KMS alias key for encryption.
 
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html
