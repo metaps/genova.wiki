@@ -30,3 +30,5 @@ jobs:
             }
 
 ```
+
+Register an arbitrary secret key in `X-GITHUB-SECRET-KEY` and set the same string in `GITHUB_SECRET_KEY` in `.env` file.
