@@ -25,3 +25,7 @@ auto_deploy:
     services:
       - {service}
 ```
+4. Finally, restart genova to enable automatic deployment.
+```
+$ docker-compose restart
+```
