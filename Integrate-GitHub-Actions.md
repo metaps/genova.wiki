@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v1
       - uses: fjogeleit/http-request-action@master
         with:
-          url: https://genova.console.re-shine.jp/api/v2/github/actions/push
+          url: https://***/api/v2/github/actions/push
           method: POST
           customHeaders: >-
             {
