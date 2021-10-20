@@ -31,4 +31,5 @@ jobs:
 
 ```
 
-Register an arbitrary secret key in `X-GITHUB-SECRET-KEY` and set the same string in `GITHUB_SECRET_KEY` in `.env` file.
+* Register an arbitrary secret key in `X-GITHUB-SECRET-KEY` and set the same string in `GITHUB_SECRET_KEY` in `.env` file.
+* The cluster and service to be deployed to can be set with the `auto_deploy` parameter.
