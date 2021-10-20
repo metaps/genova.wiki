@@ -1,1 +1,32 @@
-#
+_This is an experimental feature._
+
+genova supports continuous delivery in conjunction with GitHub Actions.
+
+Simply create the following workflow to enable deployment triggered by a push to GitHub.
+
+```
+name: deploy
+on: push
+jobs:
+  deploy:
+    runs-on: ubuntu-18.04
+    steps:
+      - uses: actions/checkout@v1
+      - uses: fjogeleit/http-request-action@master
+        with:
+          url: https://genova.console.re-shine.jp/api/v2/github/actions/push
+          method: POST
+          customHeaders: >-
+            {
+              "X-GITHUB-SECRET-KEY": "${{secrets.GENOVA_GITHUB_SECRET_KEY}}"
+            }
+          data: >-
+            {
+              "account": "${{github.event.repository.owner.name}}",
+              "repository": "${{github.event.repository.name}}",
+              "ref": "${{github.event.ref}}",
+              "commit_url": "${{github.event.head_commit.url}}",
+              "author": "${{github.event.head_commit.author.username}}"
+            }
+
+```
