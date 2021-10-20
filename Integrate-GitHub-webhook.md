@@ -1,4 +1,4 @@
-If you want to execute deploy from GitHub push, register webhook URL.
+By using GitHub's webhook feature, you can automatically deploy any service triggered by a push.
 
 1. Please add Webhook on GitHub. Open `Settings` -> `Webhooks` in repository page on GitHub.
 
