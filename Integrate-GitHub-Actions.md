@@ -1,4 +1,4 @@
-_This is an experimental feature._
+_[This is an experimental feature.](https://github.com/metaps/genova/tree/feature/github-actions)_
 
 genova supports continuous delivery in conjunction with GitHub Actions.
 
