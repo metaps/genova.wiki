@@ -2,8 +2,8 @@
   * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
   * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
   * [Task definition](https://github.com/metaps/genova/wiki/Task-definition)
-* Deploy
-  * [CLI Deploy](https://github.com/metaps/genova/wiki/CLI-deploy)
+  * Deploy
+    * [CLI Deploy](https://github.com/metaps/genova/wiki/CLI-deploy)
 
 * Integration
   * [Integrate Slack](https://github.com/metaps/genova/wiki/Integrate-Slack)
