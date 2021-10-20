@@ -5,7 +5,7 @@ By using GitHub's webhook feature, you can automatically deploy any service trig
     * Payload URL: `https://{YOUR_HOST}/api/v2/github/push`
     * Content type: `application/json`
     * Secret: `{GITHUB_SECRET_KEY}`
-        * GITHUB_SECRET_KEY specifies the authentication key to allow requests from GitHub. The key can be configured with any alphanumeric characters.
+        * `GITHUB_SECRET_KEY` specifies the authentication key to allow requests from GitHub. The key can be configured with any alphanumeric characters.
     * Which events would you like to trigger this webhook?: `Just the push event.`
     * Active: Checked
 2. Add GitHub access token to `.env`.
