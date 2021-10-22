@@ -16,7 +16,7 @@ targets:
 
 ## CLI Deploy
 
-```
+```shell
 
 # Scheduled task
 $ docker-compose run --rm rails thor genova:deploy scheduled-task -r {repository} -t=sitemap-refresh -b develop
