@@ -1,3 +1,5 @@
+In order to deploy an application, you need to create a proper deployment configuration file in advance.
+
 ## Update service
 
 ```
