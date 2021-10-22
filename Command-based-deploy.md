@@ -8,7 +8,7 @@ $ docker-compose run --rm rails thor genova:deploy help service
 $ docker-compose run --rm rails thor genova:deploy service -r {repository} -c {cluster} -s {service}
 
 # Execution example
-$ docker-compose run --rm rails thor genova:deploy service -r api -c production-app -s backend
+$ docker-compose run --rm rails thor genova:deploy service -r api -c production-app -s backend -b main
 ```
 
 ## Update scheduled task
