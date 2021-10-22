@@ -2,7 +2,7 @@ In order to deploy an application, you need to create a proper [deployment confi
 
 ## Update service
 
-```
+```shell
 # Help
 $ docker-compose run --rm rails thor genova:deploy help service
 
