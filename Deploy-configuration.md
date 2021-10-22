@@ -2,6 +2,37 @@ Please deployment setting in `config/deploy.yml` file.
 
 ## Example
 
+### Service
+
+```yaml
+clusters:
+  - name: production
+    services:
+      # Service name
+      api:
+        containers:
+          - name: nginx
+            build:
+              context: ..
+              dockerfile: docker/nginx/Dockerfile
+          - name: rails
+            build:
+              context: ..
+              dockerfile: docker/rails/Dockerfile
+        path: ./deploy/production.yml
+
+        # (Optional)
+        desired_count: 1
+        # (Optional)
+        force_new_deployment: true
+        # (Optional)
+        minimum_healthy_percent: 100
+        # (Optional)
+        maximum_percent: 200
+        # (Optional)
+        health_check_grace_period_seconds: 300
+```
+
 ### Run task
 
 ```yaml
@@ -52,37 +83,6 @@ clusters:
             command:
               - "echo"
               - "Hello!"
-```
-
-### Service
-
-```yaml
-clusters:
-  - name: production
-    services:
-      # Service name
-      api:
-        containers:
-          - name: nginx
-            build:
-              context: ..
-              dockerfile: docker/nginx/Dockerfile
-          - name: rails
-            build:
-              context: ..
-              dockerfile: docker/rails/Dockerfile
-        path: ./deploy/production.yml
-
-        # (Optional)
-        desired_count: 1
-        # (Optional)
-        force_new_deployment: true
-        # (Optional)
-        minimum_healthy_percent: 100
-        # (Optional)
-        maximum_percent: 200
-        # (Optional)
-        health_check_grace_period_seconds: 300
 ```
 
 ### Scheduled task 
