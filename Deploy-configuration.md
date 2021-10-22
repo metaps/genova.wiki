@@ -1,6 +1,6 @@
 Please deployment setting in `config/deploy.yml` file.
 
-## Example
+## Examples
 
 ### Service
 
