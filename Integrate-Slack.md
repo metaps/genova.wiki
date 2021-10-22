@@ -5,8 +5,6 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
 
 ## Integration
 
-### OAuth 2
-
 1. Create a new app from Slack app.
     * https://api.slack.com/apps
 2. Change settings of Slack app as follows.
@@ -52,84 +50,3 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
         * Press `Add Bot User Event` and add `app_mention`.
         * Press `Save changes`
 7. Open deployment channel in Slack. Type `@{BOT} help` and if you see help, you've succeeded!
-
-### Classic mode (Deprecated)
-
-Classic mode is a specification that will be deprecated in Slack in the future.
-
-1. Create a new app from Slack app.
-    * https://api.slack.com/apps?new_classic_app=1
-2. Create Slack app.
-    * `Features - Interactivity & Shortcuts`
-        * Turn on `Interactivity` toggle.
-        * `Requests URL`: `https://{HOST}/api/v1/slack/post`
-        * Press `Save changes`
-    * `Features - OAuth & Permissions`
-        * OAuth Tokens & Redirect URLs
-            * `Redirect URLs`
-                * Press `Add New Redirect URL`
-                    * `Redirect URLs`: `https://{HOST}/api/v1/slack/auth`
-                    * Press `Add` and `Save URLs`
-        * Scopes
-            * Press `Add an OAuth Scope` to add `bot`.
-    * `Features - App Home`
-        * `First, add a legacy bot user`
-            * Open `Add legacy Bot User`
-                * `Display name`: Bot name (e.g. `genova`)
-                * `Default username`: Bot user name (e.g. `genova`)
-            * Press `Add`
-        * `How Your App Displays`
-            * Turn on `Always Show My Bot as Online` toggle.
-
-3. Open `.env` file and add app's credentials.
-    * `SLACK_CLIENT_ID`
-    * `SLACK_CLIENT_SECRET`
-    * `SLACK_CHANNEL` (Deploy channel)
-    * `SLACK_VERIFICATION_TOKEN`
-
-4. Execute following command.
-    ```shell
-    $ docker-compose stop && docker-compose up -d
-    ```
-5. App authentication.
-    * `Settings - Manage Distribution`
-        * Please open `Sharable URL` in your browser.
-            * Press `Allow`.
-            * If authentication is successful, `team_id` will be retrieved.
-6. Get OAuth token.
-    * `Features - OAuth & Permissions`
-        * Add value of `Bot User OAuth Access Token` to `SLACK_API_TOKEN` of `.env` file.
-7. Execute following command.
-    ```shell
-    $ docker-compose stop && docker-compose up -d
-    ```
-8. Open deployment channel and add Bot from `Add app`. Make sure that help is displayed by typing `{bot name} help`.
-
-## Deploy permission
-
-You can limit deployment target for each Slack user account.
-If you add permission parameter, all default behavior will be denied.
-
-```yaml
-slack:
-  permissions:
-    # Allow all
-    - policy: 'repository|cluster'
-      resources:
-        - 'production-api'
-      allow_users:
-        - 'U***'
-
-    # Allow all starting with `staging-`
-    - policy: 'repository|cluster'
-      resources:
-        - 'staging-*'
-      allow_users:
-        - 'U***'
-
-    # Allow all
-    - policy: 'repository|cluster'
-      resources: '*'
-      allow_users:
-        - 'U***'
-```
