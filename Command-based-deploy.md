@@ -37,4 +37,3 @@ $ docker-compose run --rm rails thor genova:deploy run-task -r {repository} -c {
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting --override-container rails --override-command db:migrate
 ```
-Please add `run_tasks` setting to [deploy.yml](https://github.com/metaps/genova/wiki/Deploy-configuration).
