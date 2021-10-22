@@ -33,58 +33,6 @@ clusters:
         health_check_grace_period_seconds: 300
 ```
 
-### Run task
-
-```yaml
-clusters:
-  # Cluster name
-  - name: production
-    run_tasks:
-      # Task name
-      greeting:
-        containers:
-          # Container name must match name of task definition.
-          # https://github.com/metaps/genova/wiki/Task-configuration
-          - name: rails
-            build:
-              # Image build relative path 
-              context: ..
-              # Build arguments (Optional)
-              args:
-                MYSQL_HOST: ***.***.***.***
-                MYSQL_DATABASE: ***
-                MYSQL_USER: ***
-                # Private value can be encrypted with KMS
-                # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
-                MYSQL_PASSWORD: ${***}
-              # Relative path of Dockerfile from context (Optional)
-              dockerfile: docker/rails/Dockerfile
-        # Task definition path
-        path: ./deploy/production.yml
-        # "EC2" or "FARGATE" (Optional)
-        launch_type: EC2
-        # (Optional)
-        desired_count: 1
-        # (Optional)
-        group: greeting
-        # Required if network mode is awsvpc
-        network_configuration:
-          awsvpc_configuration:
-            subnets:
-              - subnet-***
-　　　　　　  # (Optional)
-            security_groups:
-              - sg-***
-　　　　　　  # (Optional)
-　          assign_public_ip: DISABLED
-　　　　　# (Optional)
-        container_overrides:
-          - name: rails
-            command:
-              - "echo"
-              - "Hello!"
-```
-
 ### Scheduled task 
 
 ```yaml
@@ -137,4 +85,56 @@ clusters:
                 - "sitemap:refresh"
               environment:
                 - FOO: bar
+```
+
+### Run task
+
+```yaml
+clusters:
+  # Cluster name
+  - name: production
+    run_tasks:
+      # Task name
+      greeting:
+        containers:
+          # Container name must match name of task definition.
+          # https://github.com/metaps/genova/wiki/Task-configuration
+          - name: rails
+            build:
+              # Image build relative path 
+              context: ..
+              # Build arguments (Optional)
+              args:
+                MYSQL_HOST: ***.***.***.***
+                MYSQL_DATABASE: ***
+                MYSQL_USER: ***
+                # Private value can be encrypted with KMS
+                # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
+                MYSQL_PASSWORD: ${***}
+              # Relative path of Dockerfile from context (Optional)
+              dockerfile: docker/rails/Dockerfile
+        # Task definition path
+        path: ./deploy/production.yml
+        # "EC2" or "FARGATE" (Optional)
+        launch_type: EC2
+        # (Optional)
+        desired_count: 1
+        # (Optional)
+        group: greeting
+        # Required if network mode is awsvpc
+        network_configuration:
+          awsvpc_configuration:
+            subnets:
+              - subnet-***
+　　　　　　  # (Optional)
+            security_groups:
+              - sg-***
+　　　　　　  # (Optional)
+　          assign_public_ip: DISABLED
+　　　　　# (Optional)
+        container_overrides:
+          - name: rails
+            command:
+              - "echo"
+              - "Hello!"
 ```
