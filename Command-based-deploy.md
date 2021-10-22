@@ -2,7 +2,7 @@ In order to deploy an application, you need to create a proper [deployment confi
 
 ## Update service
 
-```zsh
+```shell
 # Help
 $ docker-compose run --rm rails thor genova:deploy help service
 
@@ -15,7 +15,7 @@ $ docker-compose run --rm rails thor genova:deploy service -r api -c production-
 
 ## Update scheduled task
 
-```
+```shell
 # Help
 $ docker-compose run --rm rails thor genova:deploy help scheduled-task
 
@@ -28,7 +28,7 @@ $ docker-compose run --rm rails thor genova:deploy scheduled-task -r api -c prod
 
 ## Execute the Run task
 
-```
+```shell
 # Help
 $ docker-compose run --rm rails thor genova:deploy help run-task
 
