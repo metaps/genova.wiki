@@ -1,6 +1,6 @@
 It is necessary to register the service, scheduled task, and Run task to be deployed in `config/deploy.yml`.
 
-## Examples
+## Sample configuration file
 
 ### Service
 
