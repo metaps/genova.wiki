@@ -1,4 +1,4 @@
-Please deployment setting in `config/deploy.yml` file.
+It is necessary to register the service, scheduled task, and Run task to be deployed in `config/deploy.yml`.
 
 ## Examples
 
