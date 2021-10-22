@@ -1,12 +1,12 @@
 ## RSpec
 
-```bash
+```shell
 docker-compose run --rm rails rspec
 ```
 
 ## Webpack
 
-```bash
+```shell
 # Watch file changes
 $ docker-compose run --rm node yarn watch
 
