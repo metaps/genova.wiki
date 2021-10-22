@@ -37,7 +37,7 @@ To set up a Slack deployment, you need to have permission to create a Slack app.
     * `SLACK_SIGNING_SECRET`: Specify `Signing Secret` on `Basic Information` page.
     * `SLACK_VERIFICATION_TOKEN`: Specify `Verification Token` on `Basic Information` page.
 5. Execute following command.
-    ```
+    ```shell
     $ docker-compose stop && docker-compose up -d
     ```
 6. Change settings of Slack app as follows.
@@ -88,7 +88,7 @@ Classic mode is a specification that will be deprecated in Slack in the future.
     * `SLACK_VERIFICATION_TOKEN`
 
 4. Execute following command.
-    ```
+    ```shell
     $ docker-compose stop && docker-compose up -d
     ```
 5. App authentication.
@@ -100,7 +100,7 @@ Classic mode is a specification that will be deprecated in Slack in the future.
     * `Features - OAuth & Permissions`
         * Add value of `Bot User OAuth Access Token` to `SLACK_API_TOKEN` of `.env` file.
 7. Execute following command.
-    ```
+    ```shell
     $ docker-compose stop && docker-compose up -d
     ```
 8. Open deployment channel and add Bot from `Add app`. Make sure that help is displayed by typing `{bot name} help`.
@@ -110,7 +110,7 @@ Classic mode is a specification that will be deprecated in Slack in the future.
 You can limit deployment target for each Slack user account.
 If you add permission parameter, all default behavior will be denied.
 
-```
+```yaml
 slack:
   permissions:
     # Allow all
