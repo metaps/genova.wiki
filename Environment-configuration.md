@@ -29,7 +29,7 @@ Please define environment variables in `.env`.
 | SLACK_VERIFICATION_TOKEN | | No (*4) | |
 
 * ※1: Do not recommend using access key. Please use IAM role.
-```
+```json
 {
     "Version": "2012-10-17",
     "Statement": [
