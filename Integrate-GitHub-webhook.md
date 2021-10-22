@@ -9,7 +9,7 @@ By using GitHub's webhook feature, you can automatically deploy any service trig
     * Which events would you like to trigger this webhook?: `Just the push event.`
     * Active: Checked
 2. Add GitHub access token to `.env`.
-```yaml
+```
 GITHUB_SECRET_KEY=***
 ```
 3. Add `auto_deploy` parameter to `deploy.yml`.
@@ -26,6 +26,6 @@ auto_deploy:
       - {service}
 ```
 4. Finally, restart genova to enable automatic deployment.
-```
+```shell
 $ docker-compose restart
 ```
