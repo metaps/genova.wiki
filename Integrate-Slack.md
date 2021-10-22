@@ -30,6 +30,8 @@ To set up a Slack integration, you need to have permission to create a Slack app
     * `slack.signing_secret`: Specify the `Signing Secret` that will be displayed on the `Basic Information` page.
     * `slack.api_token`: Specify the `Bot User OAuth Token` that will be displayed on the `OAuth & Permissions` page.
     * `slack.vertification_token`: Specify the `Verification Token` that will be displayed on the `Basic Information` page.
+    * `slack.client_id`: Specify the `Client ID` that will be displayed on the `Basic Information` page.
+    * `slack.client_secret`: Specify the `Client Secret` that will be displayed on the `Basic Information` page.
     * `slack.channel`: Name of the Slack channel where you added the bot.
 
 5. Restart genova for the configuration to take effect.
