@@ -1,8 +1,6 @@
-Create task definition file in `config/deploy/{task}.yml`.
+Register task definitions in the `config/deploy/xxx.yml` file. For available parameters, see [Task Definition Parameters]((http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html)).
 
 ## Sample
-
-For available parameters see [Task Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).
 
 ```yaml
 family: frontend
