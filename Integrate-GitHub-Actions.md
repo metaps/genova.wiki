@@ -4,7 +4,7 @@ genova supports continuous delivery in conjunction with GitHub Actions.
 
 Simply create the following workflow to enable deployment triggered by a push to GitHub.
 
-```
+```yaml
 name: deploy
 on: push
 jobs:
