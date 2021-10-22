@@ -1,4 +1,4 @@
-## Deploy the service
+## Update service
 
 ```
 # Help
@@ -11,7 +11,7 @@ $ docker-compose run --rm rails thor genova:deploy service -r {repository} -c {c
 $ docker-compose run --rm rails thor genova:deploy service -r api -c production-app -s backend
 ```
 
-## Scheduled task deploy
+## Update scheduled task
 
 ```
 # Help
