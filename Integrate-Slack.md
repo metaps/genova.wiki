@@ -55,8 +55,8 @@ If you see a help message, you have succeeded.
 
 ## Deploy permission
 
-You can limit deployment target for each Slack user account.
-If you add permission parameter, all default behavior will be denied.
+Permissions can be used to limit the members that can be deployed from a channel.
+If a member who does not own the permission tries to deploy, an insufficient access permission error will occur.
 
 ```yaml
 slack:
@@ -79,3 +79,6 @@ slack:
       allow_users:
         - 'U***'
 ```
+
+* If you add the `permission` parameter, the default behavior is to refuse to deploy all members.
+* See `config/settings.yml` for a more detailed description.
