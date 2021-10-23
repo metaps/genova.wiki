@@ -52,3 +52,30 @@ To set up a Slack integration, you need to have permission to create a Slack app
 7. The setup is now complete.
 Open Slack, and in the channel where the Bot is running, type `@{BOT} help`.
 If you see a help message, you have succeeded.
+
+## Deploy permission
+
+You can limit deployment target for each Slack user account.
+If you add permission parameter, all default behavior will be denied.
+
+```yaml
+slack:
+  permissions:
+    # Allow all
+    - policy: 'repository|cluster'
+      resources:
+        - 'production-api'
+      allow_users:
+        - 'U***'
+    # Allow all starting with `staging-`
+    - policy: 'repository|cluster'
+      resources:
+        - 'staging-*'
+      allow_users:
+        - 'U***'
+    # Allow all
+    - policy: 'repository|cluster'
+      resources: '*'
+      allow_users:
+        - 'U***'
+```
