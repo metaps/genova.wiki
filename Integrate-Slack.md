@@ -62,19 +62,19 @@ If a member who does not own the permission tries to deploy, an insufficient acc
 slack:
   permissions:
     # Allow all
-    - policy: 'repository|cluster'
+    - policy: 'cluster'
       resources:
         - 'production-api'
       allow_users:
         - 'U***'
     # Allow all starting with `staging-`
-    - policy: 'repository|cluster'
+    - policy: 'cluster'
       resources:
         - 'staging-*'
       allow_users:
         - 'U***'
     # Allow all
-    - policy: 'repository|cluster'
+    - policy: 'cluster'
       resources: '*'
       allow_users:
         - 'U***'
