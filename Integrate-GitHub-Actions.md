@@ -29,6 +29,6 @@ jobs:
 
 ```
 
-* `X-GITHUB-SECRET-KEY` specifies the authentication key for sending requests from GitHub to genova. The string can be composed of any alphanumeric characters. The created string should also be registered to `GITHUB_SECRET_KEY` in the` .env` file.
+* `X-GITHUB-SECRET-KEY` specifies the authentication key for sending requests from GitHub to genova. The string can be composed of any alphanumeric characters. The created string should also be registered to `github.secret_key` in the `config/settings.local.yml` file.
 * The cluster and service to be deployed to can be set with the `auto_deploy` parameter.
   * https://github.com/metaps/genova/wiki/Integrate-GitHub-webhook
