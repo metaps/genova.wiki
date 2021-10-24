@@ -13,18 +13,8 @@ By using GitHub's webhook feature, you can automatically deploy any service trig
 GITHUB_SECRET_KEY=***
 ```
 3. Add `auto_deploy` parameter to `deploy.yml`.
+https://github.com/metaps/genova/wiki/Deploy-configuration#auto-deploy
 
-```yaml
-auto_deploy:
-  # Watch branch
-  - branch: {branch}
-    # Deploy target cluster
-    cluster: {cluster}
-
-    # Deploy target service
-    services:
-      - {service}
-```
 4. Finally, restart genova to enable automatic deployment.
 ```shell
 $ docker-compose restart
