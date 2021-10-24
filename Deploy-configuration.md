@@ -6,7 +6,7 @@ It is necessary to register the service, scheduled task, and Run task to be depl
 
 Specify the branch to target and the service to deploy to when performing automatic deployment that detects GitHub Actions/Webhook pushes.
 
-```
+```yaml
 auto_deploy:
   # Specifying a branch supports full or partial matching. Specify '*' if you want all branches to be covered.
   # If you include an asterisk, the string must be enclosed in quotes.
