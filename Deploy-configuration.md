@@ -10,10 +10,10 @@ Specify the branch to target and the service to deploy to when performing automa
 auto_deploy:
   # Specifying a branch supports full or partial matching. Specify '*' if you want all branches to be covered.
   # If you include an asterisk, the string must be enclosed in quotes.
-  - branch: {branch}
-    cluster: {cluster}
+  - branch: main
+    cluster: produciton-app
     services:
-      - {service}
+      - frontend
 ```
 
 ### Service
