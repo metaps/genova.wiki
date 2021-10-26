@@ -4,10 +4,10 @@
   * [Task definition](https://github.com/metaps/genova/wiki/Task-definition)
 
 * Deploy
-    * [Command-based deploy](https://github.com/metaps/genova/wiki/Command-based-deploy)
+    * [Command line deploy](https://github.com/metaps/genova/wiki/Command-Line-deploy)
     * Integration
       * [Integrate Slack](https://github.com/metaps/genova/wiki/Integrate-Slack)
-      * [Integrate GitHub webhook](https://github.com/metaps/genova/wiki/Integrate-GitHub-webhook)
+      * [Integrate GitHub Webhook](https://github.com/metaps/genova/wiki/Integrate-GitHub-Webhook)
       * [Integrate GitHub Actions](https://github.com/metaps/genova/wiki/Integrate-GitHub-Actions)
 * Tips
   * [Encryption of environment variables](https://github.com/metaps/genova/wiki/Encryption-of-environment-variables)
