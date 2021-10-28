@@ -4,7 +4,7 @@ It is necessary to register the service, scheduled task, and Run task to be depl
 
 ### Auto deploy
 
-Specify the branch to target and the service to deploy to when performing automatic deployment that detects GitHub Actions/Webhook pushes.
+To deploy automatically using GitHub Actions/Webhook, you need to set `auto_deploy`.
 
 ```yaml
 auto_deploy:
@@ -16,17 +16,11 @@ auto_deploy:
     # The name to be specified for `resources` must be defined in `config/deploy.yml`.
     steps:
       - cluster: staging-app
-        # Deploy the service.
         type: service
-
-        # Service names. 
         resources:
           - backend
       - cluster: staging-app
-        # Specify the Run task to be executed.
         type: run_task
-
-        # Task names.
         resources:
           - db_migrate
 ```
