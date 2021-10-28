@@ -11,9 +11,15 @@ auto_deploy:
   # Specifying a branch supports full or partial matching. Specify '*' if you want all branches to be covered.
   # If you include an asterisk, the string must be enclosed in quotes.
   - branch: 'feature/*'
-    cluster: produciton-app
-    services:
-      - frontend
+    steps:
+      - cluster: staging-app
+        type: service
+        resources:
+          - backend
+      - cluster: staging-app
+        type: run_task
+        resources:
+          - db_migrate
 ```
 
 ### Service
