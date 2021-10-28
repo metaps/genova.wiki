@@ -15,13 +15,17 @@ auto_deploy:
     # Defines the order in which deployments are executed.
     steps:
       - cluster: staging-app
-        # Deploy the service. 'resources' should be the name of the service to be deployed.
+        # Deploy the service.
         type: service
+
+        # Deploy target services.
         resources:
           - backend
       - cluster: staging-app
-        # Specify the Run task to be executed. 'resources' should be the Run task to be executed.
+        # Specify the Run task to be executed.
         type: run_task
+
+        # Run tasks to execute.
         resources:
           - db_migrate
 ```
