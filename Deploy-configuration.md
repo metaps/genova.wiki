@@ -11,12 +11,16 @@ auto_deploy:
   # Specifying a branch supports full or partial matching. Specify '*' if you want all branches to be covered.
   # If you include an asterisk, the string must be enclosed in quotes.
   - branch: 'feature/*'
+
+    # Defines the order in which deployments are executed.
     steps:
       - cluster: staging-app
+        # Deploy the service. 'resources' should be the name of the service to be deployed.
         type: service
         resources:
           - backend
       - cluster: staging-app
+        # Specify the Run task to be executed. 'resources' should be the Run task to be executed.
         type: run_task
         resources:
           - db_migrate
