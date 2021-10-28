@@ -13,7 +13,7 @@ auto_deploy:
   - branch: 'feature/*'
 
     # Defines the order in which deployments are executed.
-    # The name to be specified for resources must be defined in config/deploy.yml.
+    # The name to be specified for `resources` must be defined in `config/deploy.yml`.
     steps:
       - cluster: staging-app
         # Deploy the service.
