@@ -13,19 +13,20 @@ auto_deploy:
   - branch: 'feature/*'
 
     # Defines the order in which deployments are executed.
+    # The name to be specified for resources must be defined in config/deploy.yml.
     steps:
       - cluster: staging-app
         # Deploy the service.
         type: service
 
-        # Deploy target services.
+        # Service names. 
         resources:
           - backend
       - cluster: staging-app
         # Specify the Run task to be executed.
         type: run_task
 
-        # Run tasks to execute.
+        # Task names.
         resources:
           - db_migrate
 ```
