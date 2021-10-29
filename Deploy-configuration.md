@@ -121,7 +121,7 @@ clusters:
       greeting:
         containers:
           # Container name must match name of task definition.
-          # https://github.com/metaps/genova/wiki/Task-configuration
+          # https://github.com/metaps/genova/wiki/Task-definition
           - name: rails
             build:
               # Image build relative path 
