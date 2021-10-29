@@ -132,7 +132,7 @@ clusters:
                 MYSQL_DATABASE: ***
                 MYSQL_USER: ***
                 # Private value can be encrypted with KMS
-                # https://github.com/metaps/genova/wiki/Tips#encrypt-of-environment-variable
+                # https://github.com/metaps/genova/wiki/Encryption-of-environment-variables
                 MYSQL_PASSWORD: ${***}
               # Relative path of Dockerfile from context (Optional)
               dockerfile: docker/rails/Dockerfile
