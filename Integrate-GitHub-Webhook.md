@@ -4,13 +4,13 @@ By using GitHub's webhook feature, you can automatically deploy any service trig
 
     * Payload URL: `https://{YOUR_HOST}/api/v2/github/push`
     * Content type: `application/json`
-    * Secret: `{GITHUB_SECRET_KEY}`
-        * `GITHUB_SECRET_KEY` specifies the authentication key to allow requests from GitHub. The key can be configured with any alphanumeric characters.
+    * Secret: Specify the authentication key to allow requests from GitHub. The key can be set to any alphanumeric value.
     * Which events would you like to trigger this webhook?: `Just the push event.`
     * Active: Checked
-2. Add GitHub access token to `.env`.
+2. Register the value set in GitHub's Secret into `config/settings.local.yml`.
 ```
-GITHUB_SECRET_KEY=***
+github:
+  secret_key: ***
 ```
 3. Add [`auto_deploy`](https://github.com/metaps/genova/wiki/Deploy-configuration#auto-deploy) parameter to `deploy.yml`.
 
