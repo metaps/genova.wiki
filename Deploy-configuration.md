@@ -161,3 +161,32 @@ clusters:
               - "echo"
               - "Hello!"
 ```
+
+## Tips
+
+Anchors and aliases can also be used to reduce repetitive statements.
+
+```yaml
+clusters:
+  scheduled_tasks:
+    - rule: foo
+      expression: "cron(0 0 * * ? *)"
+      targets:
+        - name: foo
+          launch_type: FARGATE
+          network_configuration: &network_configuration# 
+            awsvpc_configuration:
+              subnets:
+                - ***
+              security_groups:
+                - ***
+          ...
+    - rule: bar
+      expression: "cron(0 0 * * ? *)"
+      targets:
+        - name: bar
+          launch_type: FARGATE
+          network_configuration:
+            <<: *network_configuration
+          ...
+```
