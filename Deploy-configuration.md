@@ -174,7 +174,7 @@ clusters:
       targets:
         - name: foo
           launch_type: FARGATE
-          network_configuration: &network_configuration# 
+          network_configuration: &network_configuration
             awsvpc_configuration:
               subnets:
                 - ***
