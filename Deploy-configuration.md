@@ -164,7 +164,33 @@ clusters:
 
 ## Tips
 
-Anchors and aliases can also be used to reduce repetitive statements.
+### Override task definitions
+
+When using a common task definition for multiple services or Scheduled tasks, you may want to change some parameters (e.g., memory size allocated to containers) depending on the task to be executed.
+In such cases, the `task_overrides` parameter can be used to override the task definition.
+
+```
+clusters:
+  # Cluster name
+  - name: production
+    run_tasks:
+      greeting:
+        containers:
+          - name: rails
+            build:
+              context: ..
+        path: ./deploy/production.yml
+        task_overrides:
+          container_definitions:
+            - name: rails
+              memory: 2048
+```
+
+This setup uses the `. /deploy/production.yml` file, but overwrites the rails container with 2GiB of memory.
+
+### Reduce YAML code
+
+In YAML, anchors and aliases can be used to reduce the number of lines of code.
 
 ```yaml
 clusters:
