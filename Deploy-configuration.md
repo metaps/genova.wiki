@@ -169,7 +169,7 @@ clusters:
 When using a common task definition for multiple services or Scheduled tasks, you may want to change some parameters (e.g., memory size allocated to containers) depending on the task to be executed.
 In such cases, the `task_overrides` parameter can be used to override the task definition.
 
-```
+```yaml
 clusters:
   - name: production
     run_tasks:
