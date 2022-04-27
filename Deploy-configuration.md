@@ -171,7 +171,6 @@ In such cases, the `task_overrides` parameter can be used to override the task d
 
 ```
 clusters:
-  # Cluster name
   - name: production
     run_tasks:
       greeting:
