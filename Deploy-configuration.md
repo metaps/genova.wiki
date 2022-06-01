@@ -16,13 +16,13 @@ auto_deploy:
     # The name to be specified for `resources` must be defined in `config/deploy.yml`.
     steps:
       - cluster: staging-app
-        type: service
-        resources:
-          - backend
-      - cluster: staging-app
         type: run_task
         resources:
           - db_migrate
+      - cluster: staging-app
+        type: service
+        resources:
+          - backend
 ```
 
 ### Service
