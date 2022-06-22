@@ -10,7 +10,7 @@ SSM parameter can be specified in `environment` of task definition.
 
 ```yaml
 container_definitions:
-  - name: web
+  - name: app
     secrets:
       - name: MYSQL_PASSWORD
         value_from: production/database/password/master
@@ -22,7 +22,7 @@ Specify the ARN of the Secret Manager in the `value_from` field.
 
 ```yaml
 container_definitions:
-  - name: web
+  - name: app
     secrets:
       - name: MYSQL_PASSWORD
         value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password::"
@@ -51,7 +51,7 @@ Encrypted value can be specified in `environment` of task definition.
 
 ```yaml
 container_definitions:
-  - name: web
+  - name: app
     environemnt:
       - name: MYSQL_PASSWORD
         value: ${...}
