@@ -1,6 +1,6 @@
 Secret values can be passed to environment variables using SSM or KMS.
 
-## When using SSM
+## Using SSM
 
 First, register string in SSM parameter store.
 
@@ -16,7 +16,7 @@ container_definitions:
         value_from: production/database/password/master
 ```
 
-## When using KMS
+## Using KMS
 
 *Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store or System manager is strongly recommended.*
 
