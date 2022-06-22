@@ -25,7 +25,7 @@ container_definitions:
   - name: app
     secrets:
       - name: MYSQL_PASSWORD
-        value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password::"
+        value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password"
 ```
 
 ## Using KMS
