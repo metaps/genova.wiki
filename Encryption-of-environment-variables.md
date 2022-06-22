@@ -18,7 +18,7 @@ container_definitions:
 
 ## When using KMS
 
-*Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store is recommended.*
+*Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store or System manager is strongly recommended.*
 
 First, create KMS alias key for encryption.
 
