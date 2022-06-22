@@ -1,4 +1,4 @@
-Secret values can be passed to environment variables using SSM or KMS.
+Secret values can be passed to environment variables using SSM or Secret Manager.
 
 ## Using SSM Parameter Store
 
