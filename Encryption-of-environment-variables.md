@@ -1,6 +1,6 @@
 Secret values can be passed to environment variables using SSM or KMS.
 
-## Using SSM
+## Using SSM Parameter Store
 
 First, register string in SSM parameter store.
 
@@ -14,6 +14,18 @@ container_definitions:
     secrets:
       - name: MYSQL_PASSWORD
         value_from: production/database/password/master
+```
+
+## Using System Manager
+
+Specify the ARN of the Secret Manager in the `value_from` field.
+
+```yaml
+container_definitions:
+  - name: web
+    secrets:
+      - name: MYSQL_PASSWORD
+        value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password::"
 ```
 
 ## Using KMS
