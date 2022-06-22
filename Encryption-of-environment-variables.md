@@ -18,6 +18,10 @@ container_definitions:
 
 ## Using System Manager
 
+First, register string in Secret Manager.
+
+* https://docs.aws.amazon.com/cli/latest/reference/secretsmanager/put-secret-value.html
+
 Specify the ARN of the Secret Manager in the `value_from` field.
 
 ```yaml
