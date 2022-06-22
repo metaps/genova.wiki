@@ -2,7 +2,7 @@ Secret values can be passed to environment variables using SSM or Secret Manager
 
 ## Using SSM Parameter Store
 
-First, register string in SSM parameter store.
+First, register secret value in SSM parameter store.
 
 * https://docs.aws.amazon.com/cli/latest/reference/ssm/put-parameter.html
 
@@ -18,7 +18,7 @@ container_definitions:
 
 ## Using System Manager
 
-First, register string in Secret Manager.
+First, register secret value in Secret Manager.
 
 * https://docs.aws.amazon.com/cli/latest/reference/secretsmanager/put-secret-value.html
 
