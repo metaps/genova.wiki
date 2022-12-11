@@ -34,3 +34,22 @@
     ]
 }
 ```
+
+If KMS is used for encryption of secret values, the following policies are also required.
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "genova",
+            "Effect": "Allow",
+            "Action": [
+                "kms:decrypt",
+                "kms:encrypt"
+            ],
+            "Resource": "(KMS_KEY_ARN)"
+        }
+    ]
+}
+```
