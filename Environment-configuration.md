@@ -19,27 +19,7 @@ Please define environment variables in `.env`.
 | SLACK_HOST | slack | No | |
 | SLACK_PORT | 9292 | No | |
 
-* ※1: Do not recommend using access key. Please use IAM role.
-```json
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "genova",
-            "Effect": "Allow",
-            "Action": [
-                "iam:GetRole",
-                "iam:PassRole",
-                "kms:*",
-                "ecs:*",
-                "ecr:*",
-                "events:*",
-            ],
-            "Resource": "*"
-        }
-    ]
-}
-```
+* ※1: Deployment is recommended using [IAM policies](https://github.com/metaps/genova/wiki/IAM-policies-required-for-deployment) rather than access keys.
 * ※2: AWS account number.
 * ※3: When auto-deployment with GitHub Webhook.
 * ※4: When deploying Slack.
