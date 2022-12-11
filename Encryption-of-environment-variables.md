@@ -16,7 +16,7 @@ container_definitions:
         value_from: production/database/password/master
 ```
 
-## Using System Manager
+## Using Secret Manager
 
 First, register secret value in Secret Manager.
 
