@@ -20,7 +20,6 @@ jobs:
             }
           data: >-
             {
-              "account": "${{github.event.repository.owner.name}}",
               "repository": "${{github.event.repository.name}}",
               "ref": "${{github.event.ref}}",
               "commit_url": "${{github.event.head_commit.url}}",
