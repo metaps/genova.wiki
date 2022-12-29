@@ -4,7 +4,7 @@
   * [Task definition](https://github.com/metaps/genova/wiki/Task-definition)
 
 * Deploy
-    * [Command line deploy](https://github.com/metaps/genova/wiki/Command-line-deploy)
+    * [CLI deploy](https://github.com/metaps/genova/wiki/CLI-deploy)
     * Integration
       * [Integrate Slack](https://github.com/metaps/genova/wiki/Integrate-Slack)
       * [Integrate GitHub Webhook](https://github.com/metaps/genova/wiki/Integrate-GitHub-Webhook)
