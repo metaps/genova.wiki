@@ -1,1 +1,54 @@
-Workflow allows you to step through multiple services and Run tasks in a single liner.
+Workflow allows you to step through multiple services and stand-alone tasks in a single liner.
+To use workflows, define workflows in the `genova/config/settings.local.yml` configuration file.
+
+```
+workflows:
+  - name: staging_release
+    steps:
+      - repository: app
+        branch: release
+        cluster: production
+        type: run_task
+        resources:
+          - db_migrate
+      - repository: app
+        branch: release
+        cluster: production
+        type: service
+        resources:
+          - api
+          - admin
+```
+
+To run the workflow in the CLI, execute the following command
+
+```
+$ docker-compose run --rm rails thor genova:deploy workflow --name staging_release
+```
+
+Workflow can also be used in Slack.
+
+<img width="418" alt="209468993-431e9a03-a521-4193-953d-9b0e64ac63b1" src="https://user-images.githubusercontent.com/1632478/209984770-957724be-8c79-4663-8d99-353b3b5445cf.png">
+
+By specifying the `async_wait` parameter to the step, genova can asynchronously and sequentially update the services specified in resource without waiting for the service to be replaced.
+
+```
+workflows
+  steps:
+  - name: staging_release
+      - repository: app
+        branch: release
+        cluster: production
+        type: service
+        resources:
+          - api
+          - admin
+
+        # Currently only services can specify async_wait.
+        async_wait: true
+```
+
+Polling is asynchronous, so you can see on the web console that multiple services are being updated at the same time.
+
+<img width="1413" alt="209469603-115c5aec-4c3a-4974-8951-6c6634271d5e" src="https://user-images.githubusercontent.com/1632478/209985203-80d24ac9-1ebc-4276-94cb-0db3d27627d8.png">
+
