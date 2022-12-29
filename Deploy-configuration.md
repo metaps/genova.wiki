@@ -23,6 +23,9 @@ auto_deploy:
         type: service
         resources:
           - backend
+
+        # If true, services are updated sequentially without waiting for the service replacement to complete (only for `type: service`).
+        async_wait: true
 ```
 
 ### Service
