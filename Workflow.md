@@ -32,7 +32,7 @@ Workflow can also be used in Slack.
 
 By specifying the `async_wait` parameter to the step, genova can asynchronously and sequentially update the services specified in resource without waiting for the service to be replaced.
 
-*Note that if you deploy from the CLI with async_wait enabled, you will not be able to obtain error details even if an error occurs during task switching under some condition (for deployments from Slack, the error is notified to Slack asynchronously).*
+*Note that if you deploy from the CLI with `async_wait` enabled, you will not be able to obtain error details even if an error occurs during task switching under some condition (for deployments from Slack, the error is notified to Slack asynchronously).*
 
 ```
 workflows
