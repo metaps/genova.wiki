@@ -66,6 +66,9 @@ slack:
 
       # You can specify full match or partial match for string (e.g. `production-*`, `*`).
       # If only asterisks are specified, they must be enclosed in single quotes.
+      # * When `policy` is a `repository`: Target repository name.
+      # * When `policy` is a `cluster`: Target cluster name.
+      # * When `policy` is a `workflow`: Target workflow name.
       resources:
         - production-api
 
