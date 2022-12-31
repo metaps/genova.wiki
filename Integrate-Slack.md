@@ -71,7 +71,7 @@ slack:
 
       # List of allowed users. User can be specified by Slack user ID.
       allow_users:
-        - U***
+        - U04F0AWUE
 ```
 
 * If you add the `permission` parameter, the default behavior is to refuse to deploy all members.
