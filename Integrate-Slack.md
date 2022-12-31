@@ -53,7 +53,7 @@ To set up a Slack integration, you need to have permission to create a Slack app
 Open Slack, and in the channel where the Bot is running, type `@{BOT} help`.
 If you see a help message, you have succeeded.
 
-## Deploy permission
+## Restrict deploying users
 
 Permissions can be used to limit the members that can be deployed from a channel.
 If a member who does not own the permission tries to deploy, an insufficient access permission error will occur.
@@ -61,24 +61,17 @@ If a member who does not own the permission tries to deploy, an insufficient acc
 ```yaml
 slack:
   permissions:
-    # Allow all
+    # Target of restrictions. You can specify `repository` or `cluster` or 'workflow'.
     - policy: 'cluster'
+
+      # You can specify full match or partial match for string (e.g. `production-*`, `*`).
       resources:
         - 'production-api'
-      allow_users:
-        - 'U***'
-    # Allow all starting with `staging-`
-    - policy: 'cluster'
-      resources:
-        - 'staging-*'
-      allow_users:
-        - 'U***'
-    # Allow all
-    - policy: 'cluster'
-      resources: '*'
+
+      # List of allowed users. User can be specified by Slack user ID.
       allow_users:
         - 'U***'
 ```
 
 * If you add the `permission` parameter, the default behavior is to refuse to deploy all members.
-* See `config/settings.yml` for a more detailed description.
+
