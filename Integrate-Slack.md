@@ -62,15 +62,16 @@ If a member who does not own the permission tries to deploy, an insufficient acc
 slack:
   permissions:
     # Target of restrictions. You can specify `repository` or `cluster` or 'workflow'.
-    - policy: 'cluster'
+    - policy: cluster
 
       # You can specify full match or partial match for string (e.g. `production-*`, `*`).
+      # If only asterisks are specified, they must be enclosed in single quotes.
       resources:
-        - 'production-api'
+        - production-api
 
       # List of allowed users. User can be specified by Slack user ID.
       allow_users:
-        - 'U***'
+        - U***
 ```
 
 * If you add the `permission` parameter, the default behavior is to refuse to deploy all members.
