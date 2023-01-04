@@ -32,7 +32,7 @@ container_definitions:
         value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password"
 ```
 
-## Using KMS (Deprecated)
+# Using KMS (Deprecated)
 
 *Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store or System manager is strongly recommended.*
 
