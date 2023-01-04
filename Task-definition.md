@@ -1,6 +1,6 @@
 Register task definitions in the `config/deploy/xxx.yml` file. For available parameters, see [Task Definition Parameters]((http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html)).
 
-## Sample
+# Sample
 
 ```yaml
 family: frontend
@@ -27,7 +27,7 @@ container_definitions:
       tag: docker.frontend-web
 ```
 
-## Register new task
+# Register new task
 
 When registering ECS task, use `genova:register-task` command.
 
