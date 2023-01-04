@@ -40,9 +40,9 @@ $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting --override-container rails --override-command db:migrate
 ```
 
-# Tips
+## Tips
 
-## Force deploy
+### Force deploy
 
 genova clones the repository locally, then checks out the branch to be deployed and builds the Docker file.
 The process from repository clone to build is transaction-managed and automatically locked if a separate deploy request for the same repository is executed (the lock wait time defaults to 1,200 seconds and can be changed via `config/settings.local.yml`).
