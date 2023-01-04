@@ -1,8 +1,8 @@
 It is necessary to register the service, scheduled task, and Run task to be deployed in `config/deploy.yml`.
 
-## Sample configuration file
+# Sample configuration file
 
-### Auto deploy
+## Auto deploy
 
 To deploy automatically using GitHub Actions/Webhook, you need to set `auto_deploy`.
 
@@ -28,7 +28,7 @@ auto_deploy:
         async_wait: true
 ```
 
-### Service
+## Service
 
 ```yaml
 clusters:
@@ -59,7 +59,7 @@ clusters:
         health_check_grace_period_seconds: 300
 ```
 
-### Scheduled task 
+## Scheduled task 
 
 ```yaml
 clusters:
@@ -113,7 +113,7 @@ clusters:
                 - FOO: bar
 ```
 
-### Run task
+## Run task
 
 ```yaml
 clusters:
@@ -165,9 +165,9 @@ clusters:
               - "Hello!"
 ```
 
-## Tips
+# Tips
 
-### Override task definitions
+## Override task definitions
 
 When using a common task definition for multiple services or Scheduled tasks, you may want to change some parameters (e.g., memory size allocated to containers) depending on the task to be executed.
 In such cases, the `task_overrides` parameter can be used to override the task definition.
@@ -190,7 +190,7 @@ clusters:
 
 This setup uses the `. /deploy/production.yml` file, but overwrites the rails container with 2GiB of memory.
 
-### Reduce YAML code
+## Reduce YAML code
 
 In YAML, anchors and aliases can be used to reduce the number of lines of code.
 
