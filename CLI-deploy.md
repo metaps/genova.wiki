@@ -1,6 +1,6 @@
 In order to deploy an application, you need to create a proper [deployment configuration file](https://github.com/metaps/genova/wiki/Deploy-configuration) in advance.
 
-## Update service
+# Update service
 
 ```shell
 # Help
