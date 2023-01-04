@@ -1,6 +1,6 @@
 Secret values can be passed to environment variables using SSM or Secret Manager.
 
-## Using SSM Parameter Store
+# Using SSM Parameter Store
 
 First, register secret value in SSM parameter store.
 
@@ -16,7 +16,7 @@ container_definitions:
         value_from: production/database/password/master
 ```
 
-## Using Secret Manager
+# Using Secret Manager
 
 First, register secret value in Secret Manager.
 
