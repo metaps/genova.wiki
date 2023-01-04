@@ -39,3 +39,21 @@ $ docker-compose run --rm rails thor genova:deploy run-task -r {repository} -c {
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting --override-container rails --override-command db:migrate
 ```
+
+# Tips
+
+## Force deploy
+
+genova clones the repository locally, then checks out the branch to be deployed and builds the Docker file.
+The process from repository clone to build is transaction-managed and automatically locked if a separate deploy request for the same repository is executed (the lock wait time defaults to 1,200 seconds and can be changed via `config/settings.local.yml`).
+
+In some situations, you may want to deploy the same image to multiple clusters or services.
+In such cases, you can add `--force` (or `-f`) to the deploy command to disable transactions and allow parallel builds, thus improving performance.
+
+```shell
+# Example
+$ docker-compose run --rm rails thor genova:deploy service -r api -c production-app -s backend --force
+```
+
+Note, however, that genova creates only one local repository per repository, so deploying different branches in parallel to the same repository may cause unexpected behavior.
+
