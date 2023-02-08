@@ -7,6 +7,7 @@ It is necessary to register the service, scheduled task, and Run task to be depl
 To deploy automatically using GitHub Actions/Webhook, you need to set `auto_deploy`.
 
 ```yaml
+# config/deploy.yml
 auto_deploy:
   # Specifying a branch supports full or partial matching. Specify '*' if you want all branches to be covered.
   # If you include an asterisk, the string must be enclosed in quotes.
@@ -31,6 +32,7 @@ auto_deploy:
 ## Service
 
 ```yaml
+# config/deploy.yml
 clusters:
   - name: production
     services:
@@ -62,6 +64,7 @@ clusters:
 ## Scheduled task 
 
 ```yaml
+# config/deploy.yml
 clusters:
   - name: production
     # Scheduled task configuration
@@ -116,6 +119,7 @@ clusters:
 ## Run task
 
 ```yaml
+# config/deploy.yml
 clusters:
   # Cluster name
   - name: production
