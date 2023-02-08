@@ -3,6 +3,7 @@ Register task definitions in the `config/deploy/xxx.yml` file. For available par
 # Sample
 
 ```yaml
+# config/deploy/xxx.yml
 family: frontend
 network_mode: bridge
 container_definitions:
