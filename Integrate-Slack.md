@@ -59,6 +59,7 @@ Permissions can be used to limit the members that can be deployed from a channel
 If a member who does not own the permission tries to deploy, an insufficient access permission error will occur.
 
 ```yaml
+# config/settings.local.yml
 slack:
   permissions:
     # Target of restrictions. You can specify `repository` or `cluster` or 'workflow'.
