@@ -1,6 +1,7 @@
-Setting deployment target to `deploy.yml` makes deployment easier.
+Setting deployment target to `config/deploy.yml` makes deployment easier.
 
 ```yaml
+# config/deploy.yml
 targets:
   - name: db-migrate
     cluster: production-app
