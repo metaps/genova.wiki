@@ -2,6 +2,7 @@ Workflow allows you to step through multiple services and stand-alone tasks in a
 To use workflows, define workflows in the `genova/config/settings.local.yml` configuration file.
 
 ```
+# config/sesttings.local.yml
 workflows:
   - name: staging_release
     steps:
