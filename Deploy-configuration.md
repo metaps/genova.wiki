@@ -177,6 +177,7 @@ When using a common task definition for multiple services or Scheduled tasks, yo
 In such cases, the `task_overrides` parameter can be used to override the task definition.
 
 ```yaml
+# config/deploy.yml
 clusters:
   - name: production
     run_tasks:
@@ -199,6 +200,7 @@ This setup uses the `. /deploy/production.yml` file, but overwrites the rails co
 In YAML, anchors and aliases can be used to reduce the number of lines of code.
 
 ```yaml
+# config/deploy.yml
 clusters:
   scheduled_tasks:
     - rule: foo
