@@ -9,6 +9,7 @@ First, register secret value in SSM parameter store.
 SSM parameter can be specified in `environment` of task definition.
 
 ```yaml
+# config/deploy/xxx.yml
 container_definitions:
   - name: app
     secrets:
@@ -25,6 +26,7 @@ First, register secret value in Secret Manager.
 Specify the ARN of the Secret Manager in the `value_from` field.
 
 ```yaml
+# config/deploy/xxx.yml
 container_definitions:
   - name: app
     secrets:
@@ -54,6 +56,7 @@ Decrypted value: xxx
 Encrypted value can be specified in `environment` of task definition.
 
 ```yaml
+# config/deploy/xxx.yml
 container_definitions:
   - name: app
     environemnt:
