@@ -1,5 +1,5 @@
 Workflow allows you to step through multiple services and stand-alone tasks in a single liner.
-To use workflows, define workflows in the `genova/config/settings.local.yml` configuration file.
+To use workflows, define workflows in the genova configuration file.
 
 ```
 # config/sesttings.local.yml
