@@ -96,7 +96,7 @@ genova provides a web console for checking deployment status. To access the cons
 
 <img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/console_index.png" width="80%">
 
-The web console allows you to check the status and history of the deployment.
+The web console also allows you to view deployment history as well as the latest deployed version for each service and scheduled task.
 
 <img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/console_show.png" width="80%">
 
