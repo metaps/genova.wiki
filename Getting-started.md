@@ -92,7 +92,7 @@ I, [2023-03-16T18:33:08.214240 #1]  INFO -- : Complete the transaction.
 
 # Access to Web console
 
-Once the container has started, go to `http://localhost:3000/`, which should bring up the genova web console.
+genova provides a web console for checking deployment status. To access the console, open `http://localhost:3000`.
 
 <img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/console_index.png" width="80%">
 
