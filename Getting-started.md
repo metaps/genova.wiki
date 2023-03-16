@@ -22,7 +22,15 @@ $ docker-compose up
 
 * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
 
-# Access to Web Console
+# Deploy from the CLI
+
+Try deploying ECS services first.
+
+```
+$ docker-compose run --rm rails thor genova:deploy service -r {repository} -c {cluster} -s {service}
+```
+
+# Access to Web console
 
 Once the container has started, go to `http://localhost:3000/`, which should bring up the genova web console.
 
