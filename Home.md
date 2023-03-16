@@ -1,3 +1,4 @@
+* [Setup](https://github.com/metaps/genova/wiki/Setup)
 * Configuration
   * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
   * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
