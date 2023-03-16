@@ -30,6 +30,7 @@ Please place the following files in the repository to be deployed.
 ```yaml
 |- config/
   │ # Deploy configuration file.
+  | # The Docker image and task definitions to be used for each deployment target are tied together.
   ├ deploy.yml
   └ deploy/
      │ # Creates a task definition file. The created file name must be tied in deploy.yml.
