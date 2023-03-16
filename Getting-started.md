@@ -1,4 +1,6 @@
-# Setup genova
+# Setup
+
+genova can be started on a Docker basis.
 
 ```shell
 $ git clone https://github.com/metaps/genova.git
@@ -18,7 +20,7 @@ $ docker-compose build
 $ docker-compose up
 ```
 
-* [env configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
+* [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
 
 Once the container has started, go to `http://localhost:3000/`, which should bring up the genova web console.
 
