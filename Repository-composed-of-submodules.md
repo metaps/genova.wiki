@@ -14,6 +14,7 @@ The repository to be deployed can include submodules.
 ```
 
 By specifying the branch to follow in `.gitmodules`, genova will always get the latest files when deploying.
+No other work is required.
 
 ```yaml
 [submodule "module-a"]
