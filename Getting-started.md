@@ -32,8 +32,7 @@ Please place the following files in the repository to be deployed.
   │ # Deploy configuration file.
   ├ deploy.yml
   └ deploy/
-     │ # Creates a task definition file based on the deployment configuration file.
-     │ # Give it any name you like (e.g. production.yml).
+     │ # Creates a task definition file. The created file name must be tied in deploy.yml.
      └ xxx.yml
 ```
 
