@@ -17,6 +17,7 @@ By specifying the branch to follow in `.gitmodules`, genova will always get the 
 No other work is required.
 
 ```yaml
+# .gitmodules
 [submodule "module-a"]
   path = module-a
   url = https://github.com/***/module-a.git
