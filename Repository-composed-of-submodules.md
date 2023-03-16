@@ -1,7 +1,8 @@
 The repository to be deployed can include submodules.
 
-```
-|- submodule
+```yaml
+|- .gitmodules
+|- submodules
   |- module-a
     |- config/deploy.yml
     |- deploy
