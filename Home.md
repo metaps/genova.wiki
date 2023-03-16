@@ -1,4 +1,4 @@
-* [Getting Started](https://github.com/metaps/genova/wiki/Getting-Started)
+* [Getting started](https://github.com/metaps/genova/wiki/Getting-started)
 * Configuration
   * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
   * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
