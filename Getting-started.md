@@ -1,6 +1,6 @@
 # Setup genova
 
-```shellhttps://github.com/metaps/genova/wiki/_new
+```shell
 $ git clone https://github.com/metaps/genova.git
 $ cd genova
 
