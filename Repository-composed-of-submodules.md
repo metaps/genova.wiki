@@ -20,6 +20,7 @@ By specifying the branch to follow in `.gitmodules`, genova will always get the 
   path = module-a
   url = https://github.com/***/module-a.git
   branch = main
+
 [submodule "module-b"]
   path = module-b
   url = https://github.com/***/module-b.git
