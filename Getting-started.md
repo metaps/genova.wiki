@@ -1,4 +1,4 @@
-# Setup
+# Setup genova
 
 genova can be started on a Docker basis.
 
@@ -21,6 +21,24 @@ $ docker-compose up
 ```
 
 * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
+
+# Setup deploy config
+
+genova builds and deploys applications by cloning repositories on GitHub.
+Please place the following files in the repository to be deployed.
+
+```yaml
+|- config/
+  │ # Deploy configuration file.
+  ├ deploy.yml
+  └ deploy/
+     │ # Creates a task definition file based on the deployment configuration file.
+     │ # Give it any name you like (e.g. production.yml).
+     └ xxx.yml
+```
+
+* [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
+* [Task definition](https://github.com/metaps/genova/wiki/Task-definition)
 
 # Deploy from the CLI
 
