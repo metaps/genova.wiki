@@ -12,3 +12,16 @@ The repository to be deployed can include submodules.
     |- deploy
       |- production.yml
 ```
+
+By specifying the branch to follow in `.gitmodules`, genova will always get the latest files when deploying.
+
+```yaml
+[submodule "module-a"]
+  path = module-a
+  url = https://github.com/***/module-a.git
+  branch = main
+[submodule "module-b"]
+  path = module-b
+  url = https://github.com/***/module-b.git
+  branch = main
+```
