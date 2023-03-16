@@ -22,6 +22,8 @@ $ docker-compose up
 
 * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
 
+# Access to Web Console
+
 Once the container has started, go to `http://localhost:3000/`, which should bring up the genova web console.
 
 <img src="https://raw.githubusercontent.com/wiki/metaps/genova/assets/images/console_index.png" width="80%">
