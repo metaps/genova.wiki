@@ -13,4 +13,5 @@
 * Tips
   * [Encryption of environment variables](https://github.com/metaps/genova/wiki/Encryption-of-environment-variables)
   * [Deploy target](https://github.com/metaps/genova/wiki/Deploy-target)
+  * [Repository composed of submodules](https://github.com/metaps/genova/wiki/Repository-composed-of-submodules)
 * [For developers](https://github.com/metaps/genova/wiki/For-developers)
