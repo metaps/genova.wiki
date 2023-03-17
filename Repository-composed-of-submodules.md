@@ -28,3 +28,5 @@ No other work is required.
   url = https://github.com/***/module-b.git
   branch = main
 ```
+
+~If you are automating deployments with GitHub Actions/Webhook, you cannot automate deployments triggered by submodule updates.~
