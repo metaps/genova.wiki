@@ -29,4 +29,4 @@ No other work is required.
   branch = main
 ```
 
-~If you are automating deployments with GitHub Actions/Webhook, you cannot automate deployments triggered by submodule updates.~
+*If you are automating deployments with GitHub Actions/Webhook, you cannot automate deployments triggered by submodule updates.*
