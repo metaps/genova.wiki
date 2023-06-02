@@ -4,12 +4,8 @@
 docker-compose run --rm rails rspec
 ```
 
-# Webpack
+# Rubocop
 
 ```shell
-# Watch file changes
-$ docker-compose run --rm node yarn watch
-
-# Asset build
-$ docker-compose run --rm node yarn build
+docker-compose run --rm rails rubocop -a
 ```
