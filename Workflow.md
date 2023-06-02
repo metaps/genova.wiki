@@ -15,6 +15,12 @@ workflows:
       - repository: app
         branch: release
         cluster: production
+        type: scheduled_task
+        resources:
+          - schedule_rule:target
+      - repository: app
+        branch: release
+        cluster: production
         type: service
         resources:
           - api
