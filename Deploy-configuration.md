@@ -27,6 +27,7 @@ auto_deploy:
 
         # If true, services are updated sequentially without waiting for the service replacement to complete (only for `type: service`).
         async_wait: true
+
       - cluster: staging-app
         type: scheduled_task
         resources:
