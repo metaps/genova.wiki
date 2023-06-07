@@ -17,6 +17,7 @@ workflows:
         cluster: production
         type: scheduled_task
         resources:
+          # Scheduled tasks are specified by separating the scheduling rule and target with a colon.
           - schedule_rule:target
       - repository: app
         branch: release
