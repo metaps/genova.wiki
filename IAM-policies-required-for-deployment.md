@@ -9,7 +9,7 @@ The IAM policies required by genova are as follows.
             "Action": [
                 "ecr:BatchCheckLayerAvailability",
                 "ecr:CompleteLayerUpload",
-                "ecr:CreateRepositories",
+                "ecr:CreateRepository",
                 "ecr:DescribeRepositories",
                 "ecr:GetAuthorizationToken",
                 "ecr:InitiateLayerUpload",
