@@ -3,7 +3,7 @@ To set up a Slack integration, you need to have permission to create a Slack app
 
 <img src="https://user-images.githubusercontent.com/1632478/105636936-023ffb00-5eae-11eb-8574-7eb217b29812.png" width="80%">
 
-# Integration
+## Integration
 
 1. Create a new Slack app in scratch mode.
     * https://api.slack.com/apps
@@ -53,7 +53,7 @@ To set up a Slack integration, you need to have permission to create a Slack app
 Open Slack, and in the channel where the Bot is running, type `@{BOT} help`.
 If you see a help message, you have succeeded.
 
-# Restrict deploying users
+## Restrict deploying users
 
 Permissions can be used to limit the members that can be deployed from a channel.
 If a member who does not own the permission tries to deploy, an insufficient access permission error will occur.
