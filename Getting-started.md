@@ -1,4 +1,4 @@
-# Setup genova
+## Setup genova
 
 genova can be started on a Docker basis.
 
@@ -22,7 +22,7 @@ $ docker-compose up
 
 * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
 
-# Setup deploy config
+## Setup deploy config
 
 genova builds and deploys applications by cloning repositories on GitHub.
 Please place the following files in the repository to be deployed.
@@ -41,7 +41,7 @@ Please place the following files in the repository to be deployed.
 * [Deploy configuration](https://github.com/metaps/genova/wiki/Deploy-configuration)
 * [Task definition](https://github.com/metaps/genova/wiki/Task-definition)
 
-# Deploy from the CLI
+## Deploy from the CLI
 
 Try deploying ECS services first.
 
@@ -90,7 +90,7 @@ I, [2023-03-16T18:33:08.212382 #1]  INFO -- : Deployment is complete.
 I, [2023-03-16T18:33:08.214240 #1]  INFO -- : Complete the transaction.
 ```
 
-# Access to Web console
+## Access to Web console
 
 genova provides a web console for checking deployment status. To access the console, open `http://localhost:3000`.
 
