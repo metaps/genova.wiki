@@ -15,7 +15,7 @@ targets:
     scheduled_task_target: production
 ```
 
-# CLI Deploy
+## CLI Deploy
 
 ```shell
 
