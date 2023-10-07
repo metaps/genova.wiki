@@ -1,3 +1,5 @@
+## Workflow Registration and Execution
+
 Workflow allows you to step through multiple services and stand-alone tasks in a single liner.
 To use workflows, define workflows in the genova configuration file.
 
