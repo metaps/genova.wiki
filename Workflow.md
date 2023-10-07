@@ -31,6 +31,8 @@ workflows:
 To enable the settings, you need to restart container.
 
 If you want to run the workflow in the CLI, execute the following command.
+The steps defined in the workflow are executed synchronously and sequentially.
+If an error occurs during the execution of a step, subsequent processing will be aborted.
 
 ```
 $ docker-compose run --rm rails thor genova:deploy workflow --name staging_release
@@ -43,6 +45,8 @@ Workflow can also be used in Slack.
 You can also check the definition of the workflow from the web console.
 
 <img width="1598" alt="Screenshot_2023-10-07_at_19_53_30" src="https://github.com/metaps/genova/assets/1632478/3dbcc135-acf0-4f2a-8280-1d9b01c67095">
+
+## Execute step asynchronously
 
 By specifying the `async_wait` parameter to the `step`, genova can perform asynchronous sequential updates without waiting for the service replacement specified by `resources` to complete.
 
