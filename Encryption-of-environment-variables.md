@@ -1,6 +1,6 @@
 Secret values can be passed to environment variables using SSM or Secret Manager.
 
-# SSM Parameter Store
+## SSM Parameter Store
 
 First, register secret value in SSM parameter store.
 
@@ -17,7 +17,7 @@ container_definitions:
         value_from: production/database/password/master
 ```
 
-# Secret Manager
+## Secret Manager
 
 First, register secret value in Secret Manager.
 
@@ -34,7 +34,7 @@ container_definitions:
         value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password"
 ```
 
-# KMS (Deprecated)
+## KMS (Deprecated)
 
 *Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store or System manager is strongly recommended.*
 
