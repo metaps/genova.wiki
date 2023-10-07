@@ -1,6 +1,6 @@
 In order to deploy an application, you need to create a proper [deployment configuration file](https://github.com/metaps/genova/wiki/Deploy-configuration) in advance.
 
-# Update service
+## Update service
 
 ```shell
 # Help
@@ -13,7 +13,7 @@ $ docker-compose run --rm rails thor genova:deploy service -r {repository} -c {c
 $ docker-compose run --rm rails thor genova:deploy service -r api -c production-app -s backend
 ```
 
-# Update scheduled task
+## Update scheduled task
 
 ```shell
 # Help
@@ -26,7 +26,7 @@ $ Execution example
 $ docker-compose run --rm rails thor genova:deploy scheduled-task -r api -c production-app --scheduled_task_rule=sitemap_refresh --scheduled_task_target=production
 ```
 
-# Execute the Run task
+## Execute the Run task
 
 ```shell
 # Help
@@ -40,9 +40,9 @@ $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production
 $ docker-compose run --rm rails thor genova:deploy run-task -r api -c production-app --run-task greeting --override-container rails --override-command db:migrate
 ```
 
-# Tips
+## Tips
 
-## Force deploy
+### Force deploy
 
 genova clones the repository locally, then checks out the branch to be deployed and builds the Docker file.
 The process from repository clone to build is transaction-managed and automatically locked if a separate deploy request for the same repository is executed (the lock wait time defaults to 1,200 seconds and can be changed via `config/settings.local.yml`).
