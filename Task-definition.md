@@ -13,21 +13,10 @@ container_definitions:
   image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/frontend-web:{{tag}}
   memory: 512
   port_mappings:
-  - container_port: 80
-    host_port: 0
-    protocol: tcp
-  essential: true
-  environment:
-  # Private value can be encrypted with KMS
-  - name: SECRET_KEY
-    value: ${***}
-  readonly_root_filesystem: false
-  log_configuration:
-    log_driver: fluentd
-    options:
-      fluentd-address: ***:24224
-      fluentd-async-connect: "true"
-      tag: docker.frontend-web
+    - container_port: 80
+      host_port: 0
+      protocol: tcp
+  ...
 ```
 
 ## Register new task
