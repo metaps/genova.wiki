@@ -9,14 +9,14 @@ The task definition needs to be placed in config/deploy/xxx.yml in the applicati
 family: frontend
 network_mode: bridge
 container_definitions:
-- name: web
-  image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/frontend-web:{{tag}}
-  memory: 512
-  port_mappings:
-    - container_port: 80
-      host_port: 0
-      protocol: tcp
-  ...
+  - name: web
+    image: ***.dkr.ecr.ap-northeast-1.amazonaws.com/frontend-web:{{tag}}
+    memory: 512
+    port_mappings:
+      - container_port: 80
+        host_port: 0
+        protocol: tcp
+...
 ```
 
 ## Register new task
