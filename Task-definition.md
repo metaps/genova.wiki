@@ -1,6 +1,6 @@
 The task definition needs to be placed in config/deploy/xxx.yml in the application repository. Please refer to the [Task definition parameters ](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html) for the supported parameters.
 
-* The parameter names must be converted to snake_case format. For example, if it is requiresCompatibilities, please change it to requires_compatibilities.
+* The parameter names must be converted to snake_case format. For example, if it is `memoryReservation `, please change it to `memory_reservation `.
 
 ## Sample
 
