@@ -25,6 +25,6 @@ container_definitions:
 In ECS, it is necessary to register the task definition of your application before creating resources such as services or scheduled tasks. Genova updates the task definition every time the deploy command is executed, based on the task definition registered in the application repository. However, for the initial task registration only, it is necessary to register the task via a command.
 It is also acceptable to register a dummy task from the ECS console.
 
-```
+```shell
 $ docker-compose run --rm rails thor genova:register-task -r {REPOSITORY} --path config/deploy/***.yml
 ```
