@@ -1,4 +1,6 @@
-It is necessary to register the service, scheduled task, and Run task to be deployed in `config/deploy.yml`.
+You need to place `config/deploy.yml` in the repository to be deployed. In the configuration file, deploy settings related to services and Run task are configured.
+
+* If you want to know what parameters can be defined in the configuration file, check the [JSON Schema](https://github.com/metaps/genova/blob/develop/lib/autoloads/genova/config/validator/deploy_config.json).
 
 ## Sample configuration
 
