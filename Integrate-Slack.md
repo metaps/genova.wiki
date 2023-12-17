@@ -20,11 +20,11 @@ To set up a Slack integration, you need to have permission to create a Slack app
         * Scopes
             * Bot Token Scopes
                 * Press `Add an OAuth Scope` to add `app_mentions:read`, `chat:write`, `users:read`. 
-　　　　 * OAuth Tokens for Your Workspace
-            * Press `Install to Workspace`.
     * Features - App Home (Optional)
         * Your App’s Presence in Slack
             * Turn on the `Always Show My Bot as Online` toggle.
+    * Settings - Install App
+        * Press `Install to Workspace`
 3. Launch Slack and add the app you just created to the channel where you want to register the bot.
 4. Open `config/settings.local.yml` and add the following parameters.
     * `slack.signing_secret`: Specify the `Signing Secret` that will be displayed on the `Basic Information` page.
@@ -32,7 +32,7 @@ To set up a Slack integration, you need to have permission to create a Slack app
     * `slack.vertification_token`: Specify the `Verification Token` that will be displayed on the `Basic Information` page.
     * `slack.client_id`: Specify the `Client ID` that will be displayed on the `Basic Information` page.
     * `slack.client_secret`: Specify the `Client Secret` that will be displayed on the `Basic Information` page.
-    * `slack.channel`: Name of the Slack channel where you added the bot.
+    * `slack.channel_id`: Name of the Slack channel where you added the bot.
 
 5. Restart genova for the configuration to take effect.
     ```shell
