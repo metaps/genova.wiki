@@ -51,7 +51,7 @@ To set up a Slack integration, you need to have permission to create a Slack app
       api_token: 'xxx'
 
       # Specify the `Verification Token` that will be displayed on the `Basic Information` page.
-      vertification_token: 'xxx'
+      verification_token: 'xxx'
 
       # Specify the `Client ID` that will be displayed on the `Basic Information` page.
       client_id: 'xxx'
