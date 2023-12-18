@@ -43,6 +43,12 @@ To set up a Slack integration, you need to have permission to create a Slack app
     console:
       url: url: https://{CONSOLE_URL}/
 
+    github:
+      account: 'xxx'
+      repositories:
+        # Repository name to be deployed. For example, for https://github.com/xxx/your_app, specify `your_app`.
+        name: 'xxx'
+
     slack:
       # Specify the `Signing Secret` that will be displayed on the `Basic Information` page.
       signing_secret: 'xxx'
