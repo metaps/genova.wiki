@@ -6,17 +6,20 @@ To set up a Slack integration, you need to have permission to create a Slack app
 ## Integration
 
 1. Create a new Slack app in scratch mode.
-    * https://api.slack.com/apps
+    * https://api.slack.com/apps<br>
+
+      <img width="536" alt="Screenshot_2023-12-19_at_0_12_39" src="https://github.com/metaps/genova/assets/1632478/d13ecc8e-1fe0-456c-8ed1-57cff775716c">
+
 2. Change the settings of the application as follows.
     * Features - Interactivity & Shortcuts
         * Turn on the `Interactivity` toggle.
         * `Requests URL`: `https://{CONSOLE_URL}/api/v2/slack/post`
-        * Press `Save changes`
+        * Press `Save changes`.
     * Features - OAuth & Permissions
         * Redirect URLs
-            * Press `Add New Redirect URL`
+            * Press `Add New Redirect URL`.
                 * `Redirect URLs`: `https://{CONSOLE_URL}/api/v2/slack/auth`
-                * Press `Add` and `Save URLs`
+                * Press `Add` and `Save URLs`.
         * Scopes
             * Bot Token Scopes
                 * Press `Add an OAuth Scope` to add `app_mentions:read`, `chat:write`, `users:read`. 
@@ -24,15 +27,42 @@ To set up a Slack integration, you need to have permission to create a Slack app
         * Your App’s Presence in Slack
             * Turn on the `Always Show My Bot as Online` toggle.
     * Settings - Install App
-        * Press `Install to Workspace`
-3. Launch Slack and add the app you just created to the channel where you want to register the bot.
+        * Press `Install to Workspace`.
+        * When asked for permission to access your workspace, press `Allow`.<br>
+          <img width="519" alt="Screenshot_2023-12-19_at_0_19_01" src="https://github.com/metaps/genova/assets/1632478/6f6178ea-f5ec-4d82-958c-96d12b2f7810">
+
+3. When you start Slack, the app you just installed will be added to the side panel.<br>
+    <img width="351" alt="Screenshot_2023-12-19_at_0_25_26" src="https://github.com/metaps/genova/assets/1632478/546acdb4-333a-431b-aca6-44af0230ce4e">
+    * Open the channel you want to add the bot to and enter `/invite` in the message field. Open `Add apps to this channel` from the menu that appears.
+    * When the modal for the app you want to add opens, press the `Add` button for the app you just created.<br>
+        <img width="652" alt="Screenshot_2023-12-19_at_0_30_47" src="https://github.com/metaps/genova/assets/1632478/e55e665d-3b56-4872-82ff-32360077ca4f">
+
 4. Open `config/settings.local.yml` and add the following parameters.
-    * `slack.signing_secret`: Specify the `Signing Secret` that will be displayed on the `Basic Information` page.
-    * `slack.api_token`: Specify the `Bot User OAuth Token` that will be displayed on the `OAuth & Permissions` page.
-    * `slack.vertification_token`: Specify the `Verification Token` that will be displayed on the `Basic Information` page.
-    * `slack.client_id`: Specify the `Client ID` that will be displayed on the `Basic Information` page.
-    * `slack.client_secret`: Specify the `Client Secret` that will be displayed on the `Basic Information` page.
-    * `slack.channel_id`: Name of the Slack channel where you added the bot.
+
+    ```yaml
+    console:
+      url: url: https://{CONSOLE_URL}/
+
+    slack:
+      # Specify the `Signing Secret` that will be displayed on the `Basic Information` page.
+      signing_secret: 'xxx'
+
+      # Specify the `Bot User OAuth Token` that will be displayed on the `OAuth & Permissions` page.
+      api_token: 'xxx'
+
+      # Specify the `Verification Token` that will be displayed on the `Basic Information` page.
+      vertification_token: 'xxx'
+
+      # Specify the `Client ID` that will be displayed on the `Basic Information` page.
+      client_id: 'xxx'
+
+      # Specify the `Client Secret` that will be displayed on the `Basic Information` page.
+      client_secret: 'xxx'
+
+      # Name of the Slack channel where you added the bot.
+      channel_id: 'xxx'
+    ```
+
 
 5. Restart genova for the configuration to take effect.
     ```shell
@@ -42,16 +72,18 @@ To set up a Slack integration, you need to have permission to create a Slack app
     * Settings - Manage Distribution
         * Share Your App with Your Workspace
             * Press `Add to Slack`.
-            * JSON with `team_id` will be returned if the integration with Slack is successful
+            * JSON with `team_id` will be returned if the integration with Slack is successful.
     * Features - Event Subscriptions
         * Turn on the `Enable Events` toggle.
         * `Requests URL`: `https://{CONSOLE_URL}/api/v2/slack/event`
         * Press `Subscribe to bot events`.
             * Press `Add Bot User Event` and add `app_mention`.
-            * Press `Save changes`
+            * Press `Save changes`.
 7. The setup is now complete.
 Open Slack, and in the channel where the Bot is running, type `@{BOT} help`.
 If you see a help message, you have succeeded.
+
+    <img width="263" alt="Screenshot 2023-12-19 at 0 43 30" src="https://github.com/metaps/genova/assets/1632478/47e41f1a-4955-4d93-a234-5434814d9506">
 
 ## Restrict deploying users
 
