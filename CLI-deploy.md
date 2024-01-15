@@ -1,5 +1,36 @@
 In order to deploy an application, you need to create a proper [deployment configuration file](https://github.com/metaps/genova/wiki/Deploy-configuration) in advance.
 
+## List of commands
+
+```shell
+$ docker-compose run --rm rails thor list
+Starting genova_base_1 ... done
+Creating genova_rails_run ... done
+deploy
+------
+thor deploy help [COMMAND]                              # Describe subcommands or one specific subcommand
+thor deploy run_task -r, --repository=REPOSITORY        # Execute run task.
+thor deploy scheduled_task -r, --repository=REPOSITORY  # Update scheduled task.
+thor deploy service -r, --repository=REPOSITORY         # Update service task.
+thor deploy workflow                                    # Execute step deployment using workflow.
+
+genova
+------
+thor genova:deploy   # Deploy application to Amazon ECS.
+thor genova:utils    # Provides useful utilities related to deployment.
+thor genova:version  # Show version.
+
+utils
+-----
+thor utils decrypt --value=VALUE                                  # Decrypt a value encrypted with KMS (now deprecated).
+thor utils delete_invalid_jobs                                    # Delete invalid and inconsistent jobs (jobs older than 1 week).
+thor utils delete_old_images                                      # Delete the old image used by genova for build.
+thor utils delete_transaction -r, --repository=REPOSITORY         # Cancel deploy transactions.
+thor utils encrypt --value=VALUE                                  # Encrypt a string specified in the argument using KMS (now deprecated).
+thor utils help [COMMAND]                                         # Describe subcommands or one specific subcommand
+thor utils register_task --path=PATH -r, --repository=REPOSITORY  # Register task definition.
+```
+
 ## Update service
 
 ```shell
