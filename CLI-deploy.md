@@ -4,8 +4,7 @@ In order to deploy an application, you need to create a proper [deployment confi
 
 ```shell
 $ docker-compose run --rm rails thor list
-Starting genova_base_1 ... done
-Creating genova_rails_run ... done
+
 deploy
 ------
 thor deploy help [COMMAND]                              # Describe subcommands or one specific subcommand
