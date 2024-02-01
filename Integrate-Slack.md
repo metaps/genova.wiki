@@ -3,7 +3,52 @@ To set up a Slack integration, you need to have permission to create a Slack app
 
 <img src="https://user-images.githubusercontent.com/1632478/105636936-023ffb00-5eae-11eb-8574-7eb217b29812.png" width="80%">
 
-## Integration
+## Integration from an app manifest (Recommend)
+
+```
+{
+   "display_information":{
+      "name":"{APP_NAME}-genova",
+      "description":"genova",
+      "background_color":"#000000"
+   },
+   "features":{
+      "bot_user":{
+         "display_name":"{APP_NAME}-genova",
+         "always_online":true
+      }
+   },
+   "oauth_config":{
+      "redirect_urls":[
+         "https://{YOUR_HOST}/api/v2/slack/auth"
+      ],
+      "scopes":{
+         "bot":[
+            "app_mentions:read",
+            "chat:write",
+            "users:read"
+         ]
+      }
+   },
+   "settings":{
+      "event_subscriptions":{
+         "request_url":"https://{YOUR_HOST}/api/v2/slack/event",
+         "bot_events":[
+            "app_mention"
+         ]
+      },
+      "interactivity":{
+         "is_enabled":true,
+         "request_url":"https://{YOUR_HOST}/api/v2/slack/post"
+      },
+      "org_deploy_enabled":false,
+      "socket_mode_enabled":false,
+      "token_rotation_enabled":false
+   }
+}
+```
+
+## Integration from scratch
 
 1. Create a new Slack app in scratch mode.
     * https://api.slack.com/apps<br>
