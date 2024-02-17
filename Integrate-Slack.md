@@ -56,6 +56,7 @@ To set up a Slack integration, you need to have permission to create a [Slack ap
 3. Click [OAuth & Permissions] from the sidebar.
 4. Click the [Install to Workspace] button under [OAuth Tokens for Your Workspace] to allow Slack integration.
 5. For subsequent setup instructions, see Step 3 of the From Scratch Setup Instructions.
+   * Skip Step 6 as it is not necessary.
 
 ### From scratch
 
@@ -137,9 +138,7 @@ To set up a Slack integration, you need to have permission to create a [Slack ap
         * Press `Subscribe to bot events`.
             * Press `Add Bot User Event` and add `app_mention`.
             * Press `Save changes`.
-7. The setup is now complete.
-Open Slack, and in the channel where the Bot is running, type `@{BOT} help`.
-If you see a help message, you have succeeded.
+7. The setup is now complete. Open Slack and enter @{BOT} version in the channel where your bot is running. If the version message is displayed, it is successful.
 
     <img width="263" alt="Screenshot 2023-12-19 at 0 43 30" src="https://github.com/metaps/genova/assets/1632478/47e41f1a-4955-4d93-a234-5434814d9506">
 
