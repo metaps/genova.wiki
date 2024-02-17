@@ -7,48 +7,63 @@ To set up a Slack integration, you need to have permission to create a Slack app
 
 ### From an app manifest (Recommend)
 
-```
-{
-   "display_information":{
-      "name":"{APP_NAME}-genova",
-      "description":"genova",
-      "background_color":"#000000"
-   },
-   "features":{
-      "bot_user":{
-         "display_name":"{APP_NAME}-genova",
-         "always_online":true
-      }
-   },
-   "oauth_config":{
-      "redirect_urls":[
-         "https://{YOUR_HOST}/api/v2/slack/auth"
-      ],
-      "scopes":{
-         "bot":[
-            "app_mentions:read",
-            "chat:write",
-            "users:read"
-         ]
-      }
-   },
-   "settings":{
-      "event_subscriptions":{
-         "request_url":"https://{YOUR_HOST}/api/v2/slack/event",
-         "bot_events":[
-            "app_mention"
-         ]
-      },
-      "interactivity":{
-         "is_enabled":true,
-         "request_url":"https://{YOUR_HOST}/api/v2/slack/post"
-      },
-      "org_deploy_enabled":false,
-      "socket_mode_enabled":false,
-      "token_rotation_enabled":false
-   }
-}
-```
+1. Create a new Slack app in app manifest mode. Register the following manifest file and click [Next].
+    * https://api.slack.com/apps<br>
+
+    ```
+    {
+       "display_information":{
+          "name":"{YOUR_APP}-genova",
+          "description":"genova",
+          "background_color":"#000000"
+       },
+       "features":{
+          "bot_user":{
+             "display_name":"{YOUR_APP}-genova",
+             "always_online":true
+          }
+       },
+       "oauth_config":{
+          "redirect_urls":[
+             "https://{YOUR_HOST}/api/v2/slack/auth"
+          ],
+          "scopes":{
+             "bot":[
+                "app_mentions:read",
+                "chat:write",
+                "users:read"
+             ]
+          }
+       },
+       "settings":{
+          "event_subscriptions":{
+             "request_url":"https://{YOUR_HOST}/api/v2/slack/event",
+             "bot_events":[
+                "app_mention"
+             ]
+          },
+          "interactivity":{
+             "is_enabled":true,
+             "request_url":"https://{YOUR_HOST}/api/v2/slack/post"
+          },
+          "org_deploy_enabled":false,
+          "socket_mode_enabled":false,
+          "token_rotation_enabled":false
+       }
+    }
+    ```
+    Rewrite `YOUR_APP` and `YOUR_HOST` according to your environment.
+
+2. When a confirmation window opens, click [Create].
+3. Click [OAuth & Permissions] from the sidebar.
+4. Click the [Install to Workspace] button under [OAuth Tokens for Your Workspace] to allow Slack integration.
+5. For subsequent setup instructions, see Step 3 of the From Scratch Setup Instructions.
+
+Features - OAuth & Permissions
+Redirect URLs
+Press Add New Redirect URL.
+Redirect URLs: https://{CONSOLE_URL}/api/v2/slack/auth
+Press Add and Save URLs.
 
 ### From scratch
 
