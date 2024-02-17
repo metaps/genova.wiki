@@ -1,5 +1,5 @@
 Integration with Slack allows for interactive deployment from the channel.
-To set up a Slack integration, you need to have permission to create a Slack app.
+To set up a Slack integration, you need to have permission to create a [Slack app](https://api.slack.com/apps).
 
 <img src="https://user-images.githubusercontent.com/1632478/105636936-023ffb00-5eae-11eb-8574-7eb217b29812.png" width="80%">
 
@@ -8,9 +8,7 @@ To set up a Slack integration, you need to have permission to create a Slack app
 ### From an app manifest (Recommend)
 
 1. Create a new Slack app in app manifest mode. Register the following manifest file and click [Next].
-    * https://api.slack.com/apps<br>
-
-    ```
+    ```json
     {
        "display_information":{
           "name":"{YOUR_APP}-genova",
@@ -61,10 +59,8 @@ To set up a Slack integration, you need to have permission to create a Slack app
 
 ### From scratch
 
-1. Create a new Slack app in scratch mode.
-    * https://api.slack.com/apps<br>
-
-      <img width="536" alt="Screenshot_2023-12-19_at_0_12_39" src="https://github.com/metaps/genova/assets/1632478/d13ecc8e-1fe0-456c-8ed1-57cff775716c">
+1. Create a new Slack app in scratch mode.<br>
+   <img width="536" alt="Screenshot_2023-12-19_at_0_12_39" src="https://github.com/metaps/genova/assets/1632478/d13ecc8e-1fe0-456c-8ed1-57cff775716c">
 
 2. Change the settings of the application as follows.
     * Features - Interactivity & Shortcuts
