@@ -59,12 +59,6 @@ To set up a Slack integration, you need to have permission to create a Slack app
 4. Click the [Install to Workspace] button under [OAuth Tokens for Your Workspace] to allow Slack integration.
 5. For subsequent setup instructions, see Step 3 of the From Scratch Setup Instructions.
 
-Features - OAuth & Permissions
-Redirect URLs
-Press Add New Redirect URL.
-Redirect URLs: https://{CONSOLE_URL}/api/v2/slack/auth
-Press Add and Save URLs.
-
 ### From scratch
 
 1. Create a new Slack app in scratch mode.
