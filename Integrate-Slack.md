@@ -90,7 +90,10 @@ To set up a Slack integration, you need to have permission to create a [Slack ap
     * When the modal for the app you want to add opens, press the [Add] for the app you just created.<br>
         <img width="652" alt="Screenshot_2023-12-19_at_0_30_47" src="https://github.com/metaps/genova/assets/1632478/e55e665d-3b56-4872-82ff-32360077ca4f">
 
-4. Open `config/settings.local.yml` and add the following parameters.
+4. Set the Slack app credentials in the genova configuration file `config/settings.local.yml`.
+   Credential information can be checked from [Basic information] in the Slack app sidebar.
+
+    <img width="713" alt="Screenshot_2024-02-18_at_19_12_40" src="https://github.com/metaps/genova/assets/1632478/7444ab20-1f65-41ff-85aa-7969e279a607"><br>
 
     ```yaml
     console:
@@ -103,25 +106,24 @@ To set up a Slack integration, you need to have permission to create a [Slack ap
         - name: 'xxx'
 
     slack:
-      # Specify the `Signing Secret` that will be displayed on the `Basic Information` page.
-      signing_secret: 'xxx'
-
-      # Specify the `Bot User OAuth Token` that will be displayed on the `OAuth & Permissions` page.
-      api_token: 'xxx'
-
-      # Specify the `Verification Token` that will be displayed on the `Basic Information` page.
-      verification_token: 'xxx'
-
-      # Specify the `Client ID` that will be displayed on the `Basic Information` page.
+      # Client ID
       client_id: 'xxx'
 
-      # Specify the `Client Secret` that will be displayed on the `Basic Information` page.
+      # Client Secret
       client_secret: 'xxx'
 
-      # Name of the Slack channel where you added the bot.
+      # Signing Secret
+      signing_secret: 'xxx'
+
+      # Verification Token
+      verification_token: 'xxx'
+
+      # Specify the [Bot User OAuth Token] that will be displayed on the [OAuth & Permissions] page.
+      api_token: 'xxx'
+
+      # Parameters starting with `C` included in Slack channel URL
       channel_id: 'xxx'
     ```
-
 
 5. Restart genova for the configuration to take effect.
     ```shell
