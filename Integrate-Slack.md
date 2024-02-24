@@ -54,7 +54,7 @@ To set up a Slack integration, you need to have permission to create a [Slack ap
 
 2. When a confirmation window opens, click on [Create].
 3. Click on [OAuth & Permissions] from the sidebar.
-4. Click on [Install to Workspace] under [OAuth Tokens for Your Workspace] to allow Slack integration.
+4. With [Basic Information] open in the sidebar, click the [Install to Workspace] button in the [Install your app] section.
 5. For subsequent setup instructions, see Step 3 of the From Scratch Setup Instructions.
    * Skip Step 6 as it is not necessary.
 
