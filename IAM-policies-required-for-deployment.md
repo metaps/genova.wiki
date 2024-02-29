@@ -22,6 +22,7 @@ The IAM policies required by genova are as follows.
                 "ecs:ListTasks",
                 "ecs:RegisterTaskDefinition",
                 "ecs:RunTask",
+                "ecs:TagResource",
                 "ecs:UpdateService",
                 "events:ListRules",
                 "events:ListTargetsByRule",
