@@ -1,5 +1,7 @@
 The IAM policies required by genova are as follows.
 
+* As of March 29, 2024, specifying the `ecs:TagResource` action is now mandatory for IAM roles required by genova. Without the action, an error `because no identity-based policy allows the ecs:TagResource action` will occur. See [Tagging Authorization](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-account-settings.html) for more information.
+
 ```
 {
     "Version": "2012-10-17",
