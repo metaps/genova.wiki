@@ -63,7 +63,7 @@ Decrypted value: xxx
 
 ### Task definition
 
-The task definition file can embed values encrypted by KMS.
+You can embed KMS-encrypted values in the `environment` parameter of the task definition file.
 Encrypted values are expanded as environment variables during deployment.
 
 ```yaml
