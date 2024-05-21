@@ -43,16 +43,20 @@ First, create KMS alias key for encryption.
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html
 * https://docs.aws.amazon.com/cli/latest/reference/kms/create-alias.html
 
+### Encrypt
+
 ```shell
-# Encrypt by KMS ID
 $ docker-compose run --rm rails thor genova:utils encrypt --key-id={KMS KEY ID} --value={VALUE}
 Encrypted value: ${...}
 
-# Encrypt by KMS alias
+# Can also be encrypted using KMS aliases.
 $ docker-compose run --rm rails thor genova:utils encrypt --alias={KMS ALIAS} --value={VALUE}
 Encrypted value: ${...}
+```
 
-# Decrypt
+### Decrypt
+
+```
 $ docker-compose run --rm rails thor genova:utils decrypt --value='${...}'
 Decrypted value: xxx
 ```
