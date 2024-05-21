@@ -61,6 +61,8 @@ $ docker-compose run --rm rails thor genova:utils decrypt --value='${...}'
 Decrypted value: xxx
 ```
 
+### Task definition
+
 Encrypted value can be specified in `environment` of task definition.
 
 ```yaml
