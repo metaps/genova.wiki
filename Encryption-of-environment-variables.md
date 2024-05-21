@@ -45,11 +45,11 @@ First, create KMS alias key for encryption.
 
 ```shell
 # Encrypt
-$ docker-compose run --rm rails thor genova:env encrypt --master-key=[KMS ALIAS NAME] --value=[VALUE]
+$ docker-compose run --rm rails thor genova:utils encrypt --master-key=[KMS ALIAS NAME] --value=[VALUE]
 Encrypted value: ${...}
 
 # Decrypt
-$ docker-compose run --rm rails thor genova:env decrypt --value='${...}'
+$ docker-compose run --rm rails thor genova:utils decrypt --value='${...}'
 Decrypted value: xxx
 ```
 
