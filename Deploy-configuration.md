@@ -71,6 +71,9 @@ clusters:
 
         # (Optional)
         health_check_grace_period_seconds: 300
+
+        # (Optional)
+        latest_submodule: true
 ```
 
 ### Scheduled task 
@@ -139,6 +142,9 @@ clusters:
                 - "sitemap:refresh"
               environment:
                 - FOO: bar
+
+            # (Optional)
+            latest_submodule: true
 ```
 
 ### Run task
@@ -202,6 +208,9 @@ clusters:
             command:
               - "echo"
               - "Hello!"
+
+        # (Optional)
+        latest_submodule: true
 ```
 
 ## Tips
