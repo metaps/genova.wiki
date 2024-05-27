@@ -135,7 +135,7 @@ clusters:
             cloudwatch_event_iam_role: ecsEventsRole
 
             # (Optional)
-            overrides:
+            container_overrides:
             - name: app
               command:
                 - "rake"
