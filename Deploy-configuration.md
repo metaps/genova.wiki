@@ -59,12 +59,16 @@ clusters:
 
         # (Optional)
         desired_count: 1
+
         # (Optional)
         force_new_deployment: true
+
         # (Optional)
         minimum_healthy_percent: 100
+
         # (Optional)
         maximum_percent: 200
+
         # (Optional)
         health_check_grace_period_seconds: 300
 ```
@@ -79,41 +83,54 @@ clusters:
     scheduled_tasks:
       - rule: sitemap_refresh
         expression: "cron(* * * * ? *)"
+
         # (Optional)
         enabled: true
+
         # (Optional)
         description: Greeting
         targets:
           - name: production
             # (Optional)
             depend_service: production
+
             containers:
               - name: container
                 build:
                   context: ..
                   dockerfile: docker/rails/Dockerfile
+
             # Task definition path
             path: ./deploy/production.yml
+
             # "EC2" or "FARGATE" (Optional)
             launch_type: EC2
+
             # Required if network mode is awsvpc
             network_configuration:
               awsvpc_configuration:
                 subnets:
                   - subnet-***
+
 　　　　　　      # (Optional)
                 security_groups:
                   - sg-***
+
 　　　　　    　  # (Optional)
     　          assign_public_ip: DISABLED
+
             # (Optional)
             desired_count: 1
+
             # (Optional)
             description: Greeting
+
             # Override task role (Optional)
             task_role: EcsTaskExecutionRole
+
             # CloudWatch Events IAM role (Optional)
             cloudwatch_event_iam_role: ecsEventsRole
+
             # (Optional)
             overrides:
             - name: app
@@ -141,34 +158,44 @@ clusters:
             build:
               # Image build relative path 
               context: ..
+
               # Build arguments (Optional)
               args:
                 MYSQL_HOST: ***.***.***.***
                 MYSQL_DATABASE: ***
                 MYSQL_USER: ***
+
                 # Private value can be encrypted with KMS
                 # https://github.com/metaps/genova/wiki/Encryption-of-environment-variables
                 MYSQL_PASSWORD: ${***}
+
               # Relative path of Dockerfile from context (Optional)
               dockerfile: docker/rails/Dockerfile
         # Task definition path
         path: ./deploy/production.yml
+
         # "EC2" or "FARGATE" (Optional)
         launch_type: EC2
+
         # (Optional)
         desired_count: 1
+
         # (Optional)
         group: greeting
+
         # Required if network mode is awsvpc
         network_configuration:
           awsvpc_configuration:
             subnets:
               - subnet-***
+
 　　　　　　  # (Optional)
             security_groups:
               - sg-***
+
 　　　　　　  # (Optional)
 　          assign_public_ip: DISABLED
+
 　　　　　# (Optional)
         container_overrides:
           - name: rails
