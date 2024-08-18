@@ -17,6 +17,21 @@ container_definitions:
         value_from: production/database/password/master
 ```
 
+Secret values can also be referenced from the Parameter Store at build time.
+
+```yaml
+clusters:
+  - name: production
+    services:
+      backend:
+        containers:
+          - name: app
+            build:
+              secret_args:
+                # Can be specified by ARN or parameter name.
+                MYSQL_PASSWORD: arn:aws:ssm:***
+```
+
 ## Secrets Manager
 
 First, register secret value in Secret Manager.
@@ -34,6 +49,20 @@ container_definitions:
         value_from: "arn:aws:secretsmanager:{region}:***:secret:/mysql_password"
 ```
 
+Secrets Manager can also be used as a parameter during deployment.
+
+```yaml
+clusters:
+  - name: production
+    services:
+      backend:
+        containers:
+          - name: app
+            build:
+              secret_args:
+                # Can be specified by ARN.
+                MYSQL_PASSWORD: arn:aws:secretsmanager:***
+```
 ## KMS (Deprecated)
 
 *Embedding of KMS keys to encrypt secret values is deprecated. Use of SSM parameter store or System manager is strongly recommended.*
