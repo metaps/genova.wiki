@@ -53,7 +53,7 @@ If you are going to encrypt or composite using KMS for environment variables, or
                 "ssm:GetParameter",
                 "secretsmanager:GetSecretValue"
             ],
-            "Resource": "(KMS_KEY_ARN)"
+            "Resource": "(ARN)"
         }
     ]
 }
