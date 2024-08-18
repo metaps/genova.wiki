@@ -45,7 +45,7 @@ clusters:
   - name: production
     services:
       # Service name
-      api:
+      backend:
         containers:
           - name: nginx
             build:
