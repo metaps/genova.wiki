@@ -59,7 +59,7 @@ clusters:
                 MYSQL_USER: ***
 
                 # KMS-encrypted values can be compounded at build time.
-                # (This feature has been deprecated; use secret_args)
+                # (This feature has been deprecated. use `secret_args`.)
                 MYSQL_PASSWORD: ${***}
 
               secret_args:
