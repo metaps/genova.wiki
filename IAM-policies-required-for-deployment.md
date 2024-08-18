@@ -39,7 +39,7 @@ The IAM policies required by genova are as follows.
 }
 ```
 
-If KMS is used for encryption of secret values, the following policies are also required.
+If you are going to encrypt or composite using KMS for environment variables, or retrieve secret values using the Parameter Store or Secrets Manager, you will also need the following IAM policies.
 
 ```
 {
@@ -48,8 +48,10 @@ If KMS is used for encryption of secret values, the following policies are also 
         {
             "Effect": "Allow",
             "Action": [
-                "kms:decrypt",
-                "kms:encrypt"
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "ssm:GetParameter",
+                "secretsmanager:GetSecretValue"
             ],
             "Resource": "(KMS_KEY_ARN)"
         }
