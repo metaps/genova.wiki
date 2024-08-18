@@ -51,6 +51,22 @@ clusters:
             build:
               context: ..
               dockerfile: docker/nginx/Dockerfile
+
+              # Build arguments (Optional)
+              args:
+                MYSQL_HOST: ***.***.***.***
+                MYSQL_DATABASE: ***
+                MYSQL_USER: ***
+
+                # KMS-encrypted values can be compounded at build time.
+                # (This feature has been deprecated; use secret_args)
+                MYSQL_PASSWORD: ${***}
+
+              secret_args:
+                # Secret parameters used at build time can also be obtained from the Parameter Store or the Secrets Manager.
+                # https://github.com/metaps/genova/wiki/Encryption-of-environment-variables
+                MYSQL_PASSWORD: {ARN or NAME}
+
           - name: rails
             build:
               context: ..
@@ -164,16 +180,6 @@ clusters:
             build:
               # Image build relative path 
               context: ..
-
-              # Build arguments (Optional)
-              args:
-                MYSQL_HOST: ***.***.***.***
-                MYSQL_DATABASE: ***
-                MYSQL_USER: ***
-
-                # Private value can be encrypted with KMS
-                # https://github.com/metaps/genova/wiki/Encryption-of-environment-variables
-                MYSQL_PASSWORD: ${***}
 
               # Relative path of Dockerfile from context (Optional)
               dockerfile: docker/rails/Dockerfile
