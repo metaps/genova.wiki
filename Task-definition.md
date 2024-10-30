@@ -25,5 +25,5 @@ In ECS, it is necessary to register the task definition of your application befo
 It is also acceptable to register a dummy task from the ECS console.
 
 ```shell
-docker-compose run --rm rails thor genova:register-task -r {REPOSITORY} --path config/deploy/***.yml
+docker compose run --rm rails thor genova:register-task -r {REPOSITORY} --path config/deploy/***.yml
 ```
