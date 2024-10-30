@@ -127,7 +127,7 @@ To set up a Slack integration, you need to have permission to create a [Slack ap
 
 5. Restart genova for the configuration to take effect.
     ```shell
-    $ docker-compose stop && docker-compose up -d
+    $ docker compose stop && docker compose up -d
     ```
 6. Open the Slack app screen again and make the following settings.
     * [Settings] - [Manage Distribution]
