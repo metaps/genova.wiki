@@ -16,8 +16,8 @@ cp config/settings.yml config/settings.local.yml
 # The .env file defines the configuration for starting genova.
 cp .env.default .env
 
-docker-compose build
-docker-compose up
+docker compose build
+docker compose up
 ```
 
 * [Environment configuration](https://github.com/metaps/genova/wiki/Environment-configuration)
@@ -46,13 +46,13 @@ Please place the following files in the repository to be deployed.
 Try deploying ECS services first.
 
 ```
-docker-compose run --rm rails thor genova:deploy service -r {repository} -c {cluster} -s {service}
+docker compose run --rm rails thor genova:deploy service -r {repository} -c {cluster} -s {service}
 ```
 
 The execution log would result in the following
 If you deployed the service from the CLI, it may take several minutes before the results are returned, as genova waits for the task to switch to the new version.
 ```
-docker-compose run --rm rails thor genova:deploy service -r backend -c staging -s api -b develop
+docker compose run --rm rails thor genova:deploy service -r backend -c staging -s api -b develop
 Starting genova_base_1 ... done
 Creating genova_rails_run ... done
 I, [2023-03-16T18:30:52.415757 #1]  INFO -- : Begin transaction.
