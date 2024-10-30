@@ -37,7 +37,7 @@ The steps defined in the workflow are executed synchronously and sequentially.
 If an error occurs during the execution of a step, subsequent processing will be aborted.
 
 ```
-$ docker-compose run --rm rails thor genova:deploy workflow --name staging_release
+$ docker compose run --rm rails thor genova:deploy workflow --name staging_release
 ```
 
 Workflow can also be used in Slack.
