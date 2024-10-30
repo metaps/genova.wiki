@@ -16,5 +16,5 @@ github:
 
 4. Finally, restart genova to enable automatic deployment.
 ```shell
-docker-compose restart
+docker compose restart
 ```
