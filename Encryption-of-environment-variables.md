@@ -79,7 +79,7 @@ docker compose run --rm rails thor genova:utils encrypt --key-id={KMS KEY ID} --
 Encrypted value: ${...}
 
 # Can also be encrypted using KMS aliases.
-docker compose run --rm rails thor genova:utils encrypt --alias={KMS ALIAS} --value={VALUE}
+docker compose run --rm rails thor genova:utils encrypt --alias={KMS ALIAS} --value='{VALUE}'
 Encrypted value: ${...}
 ```
 
