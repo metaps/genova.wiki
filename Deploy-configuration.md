@@ -1,4 +1,4 @@
-You need to place `config/deploy.yml` in the repository to be deployed. In the configuration file, deploy settings related to services and Run task are configured.
+You need to place `config/deploy.yml` in the repository to be deployed. In the configuration file, deploy settings related to services, Run task, and Scheduled task are configured.
 
 * If you want to know what parameters can be defined in the configuration file, check the [JSON Schema](https://github.com/metaps/genova/blob/develop/lib/autoloads/genova/config/validator/deploy_config.json).
 
@@ -89,10 +89,33 @@ clusters:
         health_check_grace_period_seconds: 300
 
         # (Optional)
+        container_overrides:
+          - name: rails
+            command:
+              - "bundle"
+              - "exec"
+              - "puma"
+              - "-C"
+              - "config/puma.rb"
+            environment:
+              - RAILS_ENV: production
+              - WEB_CONCURRENCY: 3
+            environment_from_files:
+              - ./deploy/env/common.env
+              - ./deploy/env/production.yml
+            secrets:
+              - DATABASE_URL: arn:aws:ssm:ap-northeast-1:123456789012:parameter/app/production/database_url
+            secrets_from_files:
+              - ./deploy/secrets/production.env
+
+        # (Optional)
         latest_submodule: true
 ```
 
-### Scheduled task 
+`container_overrides` for services are merged into `task_overrides.container_definitions` before the task definition is registered.
+This is useful when you want to keep a common task definition file and override only a specific container for each service.
+
+### Scheduled task
 
 ```yaml
 # config/deploy.yml
@@ -131,12 +154,12 @@ clusters:
                 subnets:
                   - subnet-***
 
-　　　　　　      # (Optional)
+                # (Optional)
                 security_groups:
                   - sg-***
 
-　　　　　    　  # (Optional)
-    　          assign_public_ip: DISABLED
+                # (Optional)
+                assign_public_ip: DISABLED
 
             # (Optional)
             desired_count: 1
@@ -152,12 +175,19 @@ clusters:
 
             # (Optional)
             container_overrides:
-            - name: app
-              command:
-                - "rake"
-                - "sitemap:refresh"
-              environment:
-                - FOO: bar
+              - name: app
+                command:
+                  - "rake"
+                  - "sitemap:refresh"
+                environment:
+                  - FOO: bar
+                environment_from_files:
+                  - ./deploy/env/common.env
+                  - ./deploy/env/sitemap.yml
+                secrets:
+                  - API_TOKEN: arn:aws:ssm:ap-northeast-1:123456789012:parameter/app/production/api_token
+                secrets_from_files:
+                  - ./deploy/secrets/sitemap.env
 
             # (Optional)
             latest_submodule: true
@@ -178,7 +208,7 @@ clusters:
           # https://github.com/metaps/genova/wiki/Task-definition
           - name: rails
             build:
-              # Image build relative path 
+              # Image build relative path
               context: ..
 
               # Relative path of Dockerfile from context (Optional)
@@ -201,19 +231,28 @@ clusters:
             subnets:
               - subnet-***
 
-　　　　　　  # (Optional)
+            # (Optional)
             security_groups:
               - sg-***
 
-　　　　　　  # (Optional)
-　          assign_public_ip: DISABLED
+            # (Optional)
+            assign_public_ip: DISABLED
 
-　　　　　# (Optional)
+        # (Optional)
         container_overrides:
           - name: rails
             command:
               - "echo"
               - "Hello!"
+            environment:
+              - RAILS_ENV: production
+            environment_from_files:
+              - ./deploy/env/common.env
+              - ./deploy/env/greeting.yml
+            secrets:
+              - DATABASE_URL: arn:aws:ssm:ap-northeast-1:123456789012:parameter/app/production/database_url
+            secrets_from_files:
+              - ./deploy/secrets/common.env
 
         # (Optional)
         latest_submodule: true
@@ -243,7 +282,81 @@ clusters:
               memory: 2048
 ```
 
-This setup uses the `. /deploy/production.yml` file, but overwrites the rails container with 2GiB of memory.
+This setup uses the `./deploy/production.yml` file, but overwrites the rails container with 2GiB of memory.
+
+### Use external files in `container_overrides`
+
+You can load environment variables and secrets for `container_overrides` from external files.
+This is useful when the same set of values is shared by multiple services/tasks, or when you want to keep `deploy.yml` compact.
+
+Supported keys:
+
+* `environment`: inline environment variables
+* `secrets`: inline ECS secrets (`value_from`)
+* `environment_from_files`: load environment variables from files
+* `secrets_from_files`: load secrets from files
+
+Supported file extensions:
+
+* `.env`
+* `.dotenv`
+* `.yml`
+* `.yaml`
+
+Path resolution:
+
+* Relative paths are resolved from the repository's `config/` directory.
+* For example, `./deploy/env/common.env` means `config/deploy/env/common.env`.
+
+Merge order:
+
+1. Files are loaded in the order they are listed.
+2. If the same key appears more than once, the later file wins.
+3. Inline `environment` / `secrets` values in `deploy.yml` override values loaded from files.
+
+Examples:
+
+```dotenv
+# config/deploy/env/common.env
+RAILS_LOG_TO_STDOUT=true
+LOG_LEVEL=info
+```
+
+```yaml
+# config/deploy/env/production.yml
+APP_ENV: production
+LOG_LEVEL: warn
+```
+
+```dotenv
+# config/deploy/secrets/production.env
+DATABASE_URL=arn:aws:ssm:ap-northeast-1:123456789012:parameter/app/production/database_url
+REDIS_URL=arn:aws:ssm:ap-northeast-1:123456789012:parameter/app/production/redis_url
+```
+
+```yaml
+container_overrides:
+  - name: app
+    environment_from_files:
+      - ./deploy/env/common.env
+      - ./deploy/env/production.yml
+    environment:
+      - LOG_LEVEL: debug
+      - WEB_CONCURRENCY: 3
+    secrets_from_files:
+      - ./deploy/secrets/production.env
+    secrets:
+      - API_TOKEN: arn:aws:ssm:ap-northeast-1:123456789012:parameter/app/production/api_token
+```
+
+In the example above, the final value of `LOG_LEVEL` becomes `debug`.
+
+Notes:
+
+* Numeric and boolean values loaded from YAML are converted to strings before they are passed to ECS.
+* For `run_tasks` and `scheduled_tasks`, `environment` is sent as a runtime container override.
+* For `services`, and also for any `secrets` override, the values are merged into the task definition before it is registered.
+* `secrets` and `secrets_from_files` are useful when you want to override container secrets without editing the base task definition file directly.
 
 ### Reduce YAML code
 
