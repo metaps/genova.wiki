@@ -48,6 +48,49 @@ You can also check the definition of the workflow from the web console.
 
 <img width="1598" alt="Screenshot_2023-10-07_at_19_53_30" src="https://github.com/metaps/genova/assets/1632478/3dbcc135-acf0-4f2a-8280-1d9b01c67095">
 
+## Identify `deploy.yml` with alias
+
+A repository can hold more than one `config/deploy.yml` — for example a monorepo where each directory is deployed separately.
+Register each of them in `github.repositories` with its own `base_path`, and give each entry a unique `alias`.
+
+```yaml
+# config/settings.local.yml
+github:
+  repositories:
+    - name: app
+      base_path: ./api
+      alias: app (api)
+    - name: app
+      base_path: ./admin
+      alias: app (admin)
+```
+
+A step names the repository with `repository` and the `deploy.yml` to read with `alias`.
+`cluster` and `resources` are resolved against the `deploy.yml` found under that entry's `base_path`, so a step that omits `alias` while several entries share the same `name` cannot tell them apart.
+
+```yaml
+# config/settings.local.yml
+workflows:
+  - name: staging_release
+    steps:
+      - repository: app
+        alias: app (api)
+        branch: release
+        cluster: production
+        type: service
+        resources:
+          - api
+      - repository: app
+        alias: app (admin)
+        branch: release
+        cluster: production
+        type: service
+        resources:
+          - admin
+```
+
+`alias` is optional. A repository with a single `deploy.yml` at its root needs only `repository`.
+
 ## Execute step asynchronously
 
 By specifying the `async_wait` parameter to the `step`, genova can perform asynchronous sequential updates without waiting for the service replacement specified by `resources` to complete.
