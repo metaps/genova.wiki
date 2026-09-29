@@ -48,6 +48,16 @@ You can also check the definition of the workflow from the web console.
 
 <img width="1598" alt="Screenshot_2023-10-07_at_19_53_30" src="https://github.com/metaps/genova/assets/1632478/3dbcc135-acf0-4f2a-8280-1d9b01c67095">
 
+## Select a branch for each step
+
+The `branch` defined on a step is the default, not a fixed value.
+When a workflow is deployed from Slack, the confirmation message shows a branch select under every step, preselected with that step's `branch`.
+Pressing [Deploy] without touching them deploys the branches written in the configuration file, so nothing has to be changed to keep the previous behaviour.
+
+Each select applies to its own step only. Steps left untouched keep the branch from the configuration file, so a single step can be deployed from a topic branch while the rest of the workflow stays on its usual branch.
+
+Deploying from the CLI always uses the `branch` defined on each step. There is no branch selection.
+
 ## Identify `deploy.yml` with alias
 
 A repository can hold more than one `config/deploy.yml` — for example a monorepo where each directory is deployed separately.
