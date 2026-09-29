@@ -3,8 +3,8 @@
 Workflow allows you to step through multiple services and stand-alone tasks in a single liner.
 To use workflows, define workflows in the genova configuration file.
 
-```
-# config/sesttings.local.yml
+```yaml
+# config/settings.local.yml
 workflows:
   - name: staging_release
     steps:
@@ -107,11 +107,11 @@ By specifying the `async_wait` parameter to the `step`, genova can perform async
 
 *Note that if you deploy from the CLI with `async_wait` enabled, you will not be able to obtain error details even if an error occurs during task switching under some reason (for deployments from Slack, the error is notified to Slack asynchronously).*
 
-```
-# config/sesttings.local.yml
-workflows
-  steps:
+```yaml
+# config/settings.local.yml
+workflows:
   - name: staging_release
+    steps:
       - repository: app
         branch: release
         cluster: production
