@@ -87,3 +87,28 @@ docker compose run --rm rails thor genova:deploy service -r api -c production-ap
 
 Note, however, that genova creates only one local repository per repository, so deploying different branches in parallel to the same repository may cause unexpected behavior.
 
+
+### Build and push without deploying
+
+Add `--skip-deploy` to `service`, `run-task`, or `scheduled-task` to register the task definition, build images, and push them to ECR without updating an ECS service, running a task, or updating a schedule.
+Existing `deploy.yml` settings are used; no additional configuration is required.
+
+```shell
+# Example
+docker compose run --rm rails thor genova:deploy service -r api -c production-app -s backend --branch develop --skip-deploy
+docker compose run --rm rails thor genova:deploy workflow --name staging_release --skip-deploy
+```
+
+For [workflows](https://github.com/metaps/genova/wiki/Workflow), the option applies to every resource in every step, including run tasks such as database migrations: their images are built, but the tasks are not executed.
+Repeated build targets are processed in workflow order.
+
+Images are pushed only with the `build-<job ID>` tag. The ECR `latest` tag is left untouched.
+`--tag` selects the Git tag to build from, and `--no-cache` can be used to disable the Docker build cache.
+Runtime options `--override-container` and `--override-command` cannot be combined with `--skip-deploy`.
+
+Jobs run with `--skip-deploy` appear in deployment history with a **Skip deployment** label and the registered task definition ARN.
+They do not update **Latest deployment** or create deployment tags in Git.
+
+Errors and cancellation follow the normal job handling, and the repository lock is held throughout the operation unless `--force` is specified.
+A failed job may leave a registered task definition or partially pushed images; these are not rolled back.
+A subsequent normal deployment still performs its own build.
